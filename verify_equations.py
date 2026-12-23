@@ -278,13 +278,52 @@ def check_docx_and_readme_sync():
         sec3 = re.findall(r"\*\*`\((E\d{2})\)`\s*—", readme)
         expected = [f"E{n:02d}" for n in range(1, 55)]
         has_avatar = "./avatar_profile.png" in readme
-        readme_ok = (dd_count == 108) and (sec3 == expected) and has_avatar
+        disallowed_pattern = re.compile(
+            r"\\(?:operatorname\*?|DeclareMathOperator\*?|newcommand|renewcommand|"
+            r"providecommand|def|edef|gdef|xdef|let|newenvironment|renewenvironment|"
+            r"usepackage|require|input|include|href|url|htmlId|htmlClass|htmlStyle|"
+            r"htmlData|cssId|class|style|bbox|mathop)(?![A-Za-z])"
+        )
+        disallowed_hits = []
+        bad_inline_ws = []
+        in_disp = False
+        in_code = False
+        for lineno, line in enumerate(lines, 1):
+            if line.strip().startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
+            if line.strip() == "$$":
+                in_disp = not in_disp
+                continue
+            if in_disp:
+                for m in disallowed_pattern.finditer(line):
+                    disallowed_hits.append((lineno, m.group(0)))
+            else:
+                cleaned = re.sub(r"`[^`]*`", "", line)
+                for seg in re.findall(r"(?<!\\)\$([^$]+)(?<!\\)\$", cleaned):
+                    if seg.startswith(" ") or seg.endswith(" "):
+                        bad_inline_ws.append((lineno, seg[:40]))
+                    for m in disallowed_pattern.finditer(seg):
+                        disallowed_hits.append((lineno, m.group(0)))
+        macros_ok = (len(disallowed_hits) == 0) and (len(bad_inline_ws) == 0)
+        readme_ok = (dd_count == 108) and (sec3 == expected) and has_avatar and macros_ok
         ok = ok and readme_ok
         print(
             f"  [{'PASS' if readme_ok else 'FAIL'}] README.md parity: "
             f"{dd_count // 2} display blocks, {len(sec3)}/54 labeled equations, "
             f"avatar embedded={has_avatar}"
         )
+        print(
+            f"  [{'PASS' if macros_ok else 'FAIL'}] GitHub MathJax safety: "
+            f"{len(disallowed_hits)} disallowed macros, "
+            f"{len(bad_inline_ws)} padded inline-$ spans"
+        )
+        if disallowed_hits:
+            print(f"         Disallowed hits: {disallowed_hits[:10]}")
+        if bad_inline_ws:
+            print(f"         Padded inline-$ hits: {bad_inline_ws[:10]}")
     else:
         print("  [WARN] README.md not found in script directory")
 
