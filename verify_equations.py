@@ -286,8 +286,12 @@ def check_docx_and_readme_sync():
         )
         disallowed_hits = []
         bad_inline_ws = []
+        gfm_syntax_hits = []
         in_disp = False
         in_code = False
+        adj_punct_re = re.compile(r"\$[–—/\-]\$")
+        em_math_re = re.compile(r"(?<!\*)\*(?!\*)[^*\n]*\$[^*\n]*\*(?!\*)")
+        paren_close_re = re.compile(r"(?<!`)\)\$\)")
         for lineno, line in enumerate(lines, 1):
             if line.strip().startswith("```"):
                 in_code = not in_code
@@ -301,13 +305,28 @@ def check_docx_and_readme_sync():
                 for m in disallowed_pattern.finditer(line):
                     disallowed_hits.append((lineno, m.group(0)))
             else:
-                cleaned = re.sub(r"`[^`]*`", "", line)
-                for seg in re.findall(r"(?<!\\)\$([^$]+)(?<!\\)\$", cleaned):
+                # Validate macro safety inside $`...`$ first, then mask them out
+                for bm in re.findall(r"\$`([^`]+)`\$", line):
+                    for m in disallowed_pattern.finditer(bm):
+                        disallowed_hits.append((lineno, m.group(0)))
+                masked_line = re.sub(r"\$`[^`]+`\$", "MATH", line)
+                if adj_punct_re.search(masked_line):
+                    gfm_syntax_hits.append((lineno, "adjacent-math-punct"))
+                if paren_close_re.search(masked_line):
+                    gfm_syntax_hits.append((lineno, "paren-before-close-paren"))
+                cleaned_em = re.sub(r"`[^`]*`", "", masked_line)
+                if em_math_re.search(cleaned_em):
+                    gfm_syntax_hits.append((lineno, "math-inside-em"))
+                for seg in re.findall(r"(?<!\\)\$([^$]+)(?<!\\)\$", cleaned_em):
                     if seg.startswith(" ") or seg.endswith(" "):
                         bad_inline_ws.append((lineno, seg[:40]))
                     for m in disallowed_pattern.finditer(seg):
                         disallowed_hits.append((lineno, m.group(0)))
-        macros_ok = (len(disallowed_hits) == 0) and (len(bad_inline_ws) == 0)
+        macros_ok = (
+            (len(disallowed_hits) == 0)
+            and (len(bad_inline_ws) == 0)
+            and (len(gfm_syntax_hits) == 0)
+        )
         readme_ok = (dd_count == 108) and (sec3 == expected) and has_avatar and macros_ok
         ok = ok and readme_ok
         print(
@@ -318,12 +337,15 @@ def check_docx_and_readme_sync():
         print(
             f"  [{'PASS' if macros_ok else 'FAIL'}] GitHub MathJax safety: "
             f"{len(disallowed_hits)} disallowed macros, "
-            f"{len(bad_inline_ws)} padded inline-$ spans"
+            f"{len(bad_inline_ws)} padded inline-$ spans, "
+            f"{len(gfm_syntax_hits)} GFM delimiter traps"
         )
         if disallowed_hits:
             print(f"         Disallowed hits: {disallowed_hits[:10]}")
         if bad_inline_ws:
             print(f"         Padded inline-$ hits: {bad_inline_ws[:10]}")
+        if gfm_syntax_hits:
+            print(f"         GFM trap hits: {gfm_syntax_hits[:10]}")
     else:
         print("  [WARN] README.md not found in script directory")
 
