@@ -8,14 +8,6 @@
 </p>
 
 <p>
-  <strong>Samuel Hasiholan Omega, S. Tr. T.</strong><br>
-  (<em>Samuel Hasiholan Omega Purba, S. Tr. T.</em>)<br>
-  Teknik Elektro · Program Studi Teknik Robotika dan Kecerdasan Buatan<br>
-  Politeknik Negeri Batam, Kepulauan Riau, Indonesia<br>
-  <em>Founder &amp; C.E.O : BeruangLaut.ID</em>
-</p>
-
-<p>
   <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.pdf"><img src="https://img.shields.io/badge/Manuskrip_PDF-12_Halaman-003366?style=for-the-badge" alt="Manuskrip PDF 12 Halaman"></a>
   <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.docx"><img src="https://img.shields.io/badge/Sumber_DOCX-Revisi_15-2EA44F?style=for-the-badge" alt="Sumber DOCX Revisi 15"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-10B981?style=for-the-badge" alt="Lisensi MIT"></a>
@@ -23,12 +15,36 @@
   <a href="#iv-audit-konsistensi-matematis-notasi-dan-batas-domain"><img src="https://img.shields.io/badge/Audit_Persamaan-E01%E2%80%93E54-4F46E5?style=for-the-badge" alt="Audit Persamaan E01 sampai E54"></a>
 </p>
 
+<br>
+
+<table>
+  <tr>
+    <td width="156" align="center" valign="middle">
+      <img src="./avatar_profile.png" alt="Samuel Hasiholan Omega, S. Tr. T." width="136">
+    </td>
+    <td align="left" valign="middle">
+      <h3>Samuel Hasiholan Omega, S. Tr. T.</h3>
+      <p>
+        (<em>Samuel Hasiholan Omega Purba, S. Tr. T.</em>)<br>
+        <strong>Penulis Tunggal &amp; Peneliti Orisinal</strong><br>
+        Teknik Elektro · Program Studi Teknik Robotika dan Kecerdasan Buatan<br>
+        <strong>Politeknik Negeri Batam</strong>, Batam, Kepulauan Riau, Indonesia<br>
+        <em>Founder &amp; C.E.O : BeruangLaut.ID</em>
+      </p>
+    </td>
+  </tr>
+</table>
+
 </div>
 
 ---
 
+<div align="center">
+
 **Navigasi Cepat:**
-[Abstrak](#abstrak) · [Abstract](#abstract) · [I. Matriks Aset dan Revisi](#i-matriks-aset-repositori-dan-sinkronisasi-revisi) · [II. Tatanama](#ii-tatanama-dan-konvensi-simbol) · [III. Formulasi Lengkap E01–E54](#iii-transkripsi-lengkap-formulasi-manuskrip-e01e54) · [IV. Audit Matematis](#iv-audit-konsistensi-matematis-notasi-dan-batas-domain) · [V. Indeks Persamaan](#v-indeks-lengkap-persamaan-manuskrip) · [VI. Lisensi dan Orisinalitas](#vi-orisinalitas-lisensi-dan-penutup)
+[Abstrak](#abstrak) · [Abstract](#abstract) · [I. Aset & Revisi](#i-matriks-aset-repositori-dan-sinkronisasi-revisi) · [II. Tatanama](#ii-tatanama-dan-konvensi-simbol) · [III. Persamaan E01–E54](#iii-transkripsi-lengkap-formulasi-manuskrip-e01e54) · [IV. Audit & Verifikasi](#iv-audit-konsistensi-matematis-notasi-dan-batas-domain) · [V. Indeks](#v-indeks-lengkap-persamaan-manuskrip) · [VI. Lisensi](#vi-orisinalitas-lisensi-dan-penutup)
+
+</div>
 
 ---
 
@@ -86,7 +102,7 @@ The manuscript links eight sequential symbolic blocks: (1) the square–circle p
 
 ### A. Identitas dan Integritas Berkas Repositori
 
-Repositori publik GitHub pada cabang utama `main` memuat tiga berkas asli (selain `README.md` ini). Seluruh ukuran bita dan nilai *checksum* SHA-256 pada **Tabel I** diukur langsung dari salinan lokal yang identik secara bita dengan komit mutakhir `2b6390b` (`2026-12-18 16:57:21 +0700`).
+Repositori publik GitHub pada cabang utama `main` memuat manuskrip primer (`.pdf` dan `.docx`), lisensi, foto profil resmi penulis, skrip verifikasi Python 3, serta dokumentasi `README.md` ini. Seluruh ukuran bita dan nilai *checksum* SHA-256 pada **Tabel I** diukur langsung dari berkas lokal dan terverifikasi terhadap repositori GitHub.
 
 <div align="center">
 
@@ -96,11 +112,12 @@ Repositori publik GitHub pada cabang utama `main` memuat tiga berkas asli (selai
 
 | Nama Berkas | Ukuran (Bita) | Nilai *Checksum* SHA-256 | Keterangan dan Peran | Status |
 | :--- | ---: | :--- | :--- | :--- |
-| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf` | 303.408 | `7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D` | Ekspor PDF 1.7 (12 halaman, *Microsoft: Print To PDF*, `16:56:16 WIB`, 18 Des 2026) | Terverifikasi identik dengan GitHub `HEAD` |
-| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 27.978 | `51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38` | Manuskrip OOXML primer (revisi ke-15, `16:54:00 WIB`, 18 Des 2026), sumber otoritatif OMML | Terverifikasi identik dengan GitHub `HEAD` |
+| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf` | 303.408 | `7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D` | Ekspor PDF 1.7 (12 halaman, *Microsoft: Print To PDF*, `16:56:16 WIB`, 18 Des 2026) | Terverifikasi identik (`2b6390b`) |
+| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 27.978 | `51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38` | Manuskrip OOXML primer (revisi ke-15, `16:54:00 WIB`, 18 Des 2026), sumber otoritatif OMML | Terverifikasi identik (`2b6390b`) |
 | `LICENSE` | 1.111 | `D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382` | Lisensi MIT (*Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.*) | Aktif pada repositori |
-| `verify_equations.py` | — | Diperbarui pada komit terbaru | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum*, residu aljabar, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
-| `README.md` | — | Diperbarui pada komit terbaru | Transkripsi kanonik, sinkronisasi revisi, dan audit matematis manuskrip | Disinkronkan ke manuskrip mutakhir |
+| `avatar_profile.png` | 155.730 | `474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA` | Foto profil resmi penulis (Politeknik Negeri Batam) untuk tajuk `README.md` | Terverifikasi (`PASS`) |
+| `verify_equations.py` | 11.771 | `8F07127E7AE5E03EB234B5F17F1C2CF76F72EF02AE7EBF7F96C75704C5B435F4` | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum*, residu aljabar, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
+| `README.md` | — | Dihitung saat komit | Transkripsi kanonik, sinkronisasi revisi, foto profil penulis, dan audit matematis manuskrip | Disinkronkan ke manuskrip mutakhir |
 
 > **Catatan Nama Berkas Dokumentasi:** Sebelum pembaruan ini, repositori belum memiliki berkas `README.md` maupun `REDME.md`. Dokumentasi ini disimpan dengan nama standar GitHub `README.md` agar langsung dirender pada halaman utama repositori.
 
@@ -118,7 +135,7 @@ Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stok
 | :--- | :--- | :--- | :--- |
 | Ejaan nama berkas | `Hyptotesis` (salah tik) | `Hypotesis` (konsisten dengan judul & repositori) | Seluruh tautan memakai nama berkas mutakhir |
 | Eksponen pada `E45`–`E48`, `E51` (`P095`–`P101`, `P107`) | Menggunakan $(-1)^s y^s$ (`P095`) dan $(-1)^s x^s$ (`P097`–`P101`, `P107`) | Diubah menjadi $(-1)^k x^k$ secara seragam di kelima persamaan | `README.md` memakai $(-1)^k x^k$ |
-| Persamaan akhir `P109`, `P111`, `P113` (`E52`–`E54`) | Belum ada; berakhir pada versi alternatif `P109` (ekspansi sumasi rekursif) | Ditambahkan tiga persamaan persamaan fungsional Riemann, $\Gamma(1-s)\zeta(1-s)$, dan $\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx$ | Seluruh `E52`–`E54` ditambahkan penuh |
+| Persamaan akhir `P109`, `P111`, `P113` (`E52`–`E54`) | Belum ada; berakhir pada versi alternatif `P109` (ekspansi sumasi rekursif) | Ditambahkan tiga persamaan fungsional Riemann, $\Gamma(1-s)\zeta(1-s)$, dan $\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx$ | Seluruh `E52`–`E54` ditambahkan penuh |
 | Spasi kutipan penutup | `“ Don’t doubt to be Great!”` | `“Don’t doubt to be Great!”` | Kutipan penutup mengikuti versi mutakhir |
 
 ---
@@ -607,12 +624,12 @@ Ringkasan keluaran terverifikasi (Python 3.9.13):
 
 | Tahap Pemeriksaan | Cakupan | Hasil |
 | :--- | :--- | :--- |
-| `[1/6]` Integritas Aset | `.docx`, `.pdf`, `LICENSE` (ukuran bita & SHA-256) | `PASS` |
+| `[1/6]` Integritas Aset | `.docx`, `.pdf`, `LICENSE`, `avatar_profile.png` (ukuran bita & SHA-256) | `PASS` |
 | `[2/6]` Cabang A (`E01`–`E12`) | Reduksi $\frac{8}{30}=\frac{4}{15}$ dan inversi $\pi$–$\sigma$ ($I_\zeta$ positif & negatif) | `PASS` (residu maks. `7.105e-15`) |
 | `[3/6]` Cabang B (`E13`, `E19`–`E21`) | Substitusi akhir $4^{-2}\times 15 = \frac{15}{16}$ & laporan `T-01` | `PASS` (residu maks. `5.329e-15`) |
 | `[4/6]` Einstein & Heisenberg | `E22`–`E25` ($c=1$) dan `E26`–`E33` (invariansi tanda $I_\zeta$) | `PASS` (`6.776e-21` / rel. `2.028e-16`) |
 | `[5/6]` Audit Numerik | `T-05`, `T-08` ($\zeta(2),\zeta(4)$), `T-10`–`T-11` ($\operatorname{Si}(-\frac{1}{12})$) | Tercatat eksplisit (`[AUDIT]`) |
-| `[6/6]` Paritas OOXML & `README.md` | 54 persamaan (`P006`–`P113`), `P074`/`P087`/`P113`, 54 blok `$$` | `PASS` (`54/54`) |
+| `[6/6]` Paritas OOXML & `README.md` | 54 persamaan (`P006`–`P113`), `P074`/`P087`/`P113`, 54 blok `$$`, `avatar_profile.png` | `PASS` (`54/54`) |
 
 ---
 
@@ -697,6 +714,7 @@ Samuel-Navier-Stokes-Equation-Solution-2-and-Relation-with-Riemann-Hypotesis-Equ
 ├── README.md
 ├── Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx
 ├── Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf
+├── avatar_profile.png
 └── verify_equations.py
 ```
 

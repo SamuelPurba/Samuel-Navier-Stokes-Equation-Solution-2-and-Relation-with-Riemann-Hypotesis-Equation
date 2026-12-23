@@ -45,6 +45,7 @@ PDF_NAME = (
 )
 LICENSE_NAME = "LICENSE"
 README_NAME = "README.md"
+AVATAR_NAME = "avatar_profile.png"
 
 EXPECTED_FILES = {
     DOCX_NAME: (
@@ -58,6 +59,10 @@ EXPECTED_FILES = {
     LICENSE_NAME: (
         1111,
         "D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382",
+    ),
+    AVATAR_NAME: (
+        155730,
+        "474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA",
     ),
 }
 
@@ -272,11 +277,13 @@ def check_docx_and_readme_sync():
         dd_count = sum(1 for line in lines if line.strip() == "$$")
         sec3 = re.findall(r"\*\*`\((E\d{2})\)`\s*—", readme)
         expected = [f"E{n:02d}" for n in range(1, 55)]
-        readme_ok = (dd_count == 108) and (sec3 == expected)
+        has_avatar = "./avatar_profile.png" in readme
+        readme_ok = (dd_count == 108) and (sec3 == expected) and has_avatar
         ok = ok and readme_ok
         print(
             f"  [{'PASS' if readme_ok else 'FAIL'}] README.md parity: "
-            f"{dd_count // 2} display blocks, {len(sec3)}/54 labeled equations"
+            f"{dd_count // 2} display blocks, {len(sec3)}/54 labeled equations, "
+            f"avatar embedded={has_avatar}"
         )
     else:
         print("  [WARN] README.md not found in script directory")
