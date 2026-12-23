@@ -274,7 +274,9 @@ def check_docx_and_readme_sync():
         with open(readme_path, encoding="utf-8") as handle:
             readme = handle.read()
         lines = readme.splitlines()
-        dd_count = sum(1 for line in lines if line.strip() == "$$")
+        # Count display math fenced blocks (```math ... ```) and forbid bare $$
+        math_fence_count = 0
+        bare_dd_count = 0
         sec3 = re.findall(r"\*\*`\((E\d{2})\)`\s*—", readme)
         expected = [f"E{n:02d}" for n in range(1, 55)]
         has_avatar = "./avatar_profile.png" in readme
@@ -282,70 +284,108 @@ def check_docx_and_readme_sync():
             r"\\(?:operatorname\*?|DeclareMathOperator\*?|newcommand|renewcommand|"
             r"providecommand|def|edef|gdef|xdef|let|newenvironment|renewenvironment|"
             r"usepackage|require|input|include|href|url|htmlId|htmlClass|htmlStyle|"
-            r"htmlData|cssId|class|style|bbox|mathop)(?![A-Za-z])"
+            r"htmlData|cssId|class|style|bbox|colorbox|fcolorbox|phantom|hphantom|"
+            r"vphantom|raisebox|mathop)(?![A-Za-z])"
+        )
+        valid_delim_re = re.compile(
+            r"(?:\(|\)|\[|\]|\\\{|\\\}|\||\\lVert|\\rVert|\\vert|\\Vert|\.|"
+            r"\\langle|\\rangle|\\lfloor|\\rfloor|\\lceil|\\rceil|/)"
         )
         disallowed_hits = []
         bad_inline_ws = []
         gfm_syntax_hits = []
-        in_disp = False
-        in_code = False
+        delim_hits = []
+        in_math_fence = False
+        in_other_code = False
         adj_punct_re = re.compile(r"\$[–—/\-]\$")
         em_math_re = re.compile(r"(?<!\*)\*(?!\*)[^*\n]*\$[^*\n]*\*(?!\*)")
         paren_close_re = re.compile(r"(?<!`)\)\$\)")
+
+        def audit_math_expr(lineno, expr):
+            for mm in disallowed_pattern.finditer(expr):
+                disallowed_hits.append((lineno, mm.group(0)))
+            lc = len(re.findall(r"\\left(?![A-Za-z])", expr))
+            rc = len(re.findall(r"\\right(?![A-Za-z])", expr))
+            if lc != rc:
+                delim_hits.append((lineno, f"unbalanced left/right ({lc}/{rc})"))
+            for dm in re.finditer(r"\\(?:left|right)(?![A-Za-z])\s*(.{0,10})", expr):
+                if not valid_delim_re.match(dm.group(1)):
+                    delim_hits.append((lineno, f"invalid delimiter after \\left/\\right: {dm.group(1)!r}"))
+            tmp = expr.replace("\\{", "").replace("\\}", "")
+            if tmp.count("{") != tmp.count("}"):
+                delim_hits.append((lineno, f"unbalanced braces ({tmp.count('{')}/{tmp.count('}')})"))
+
         for lineno, line in enumerate(lines, 1):
-            if line.strip().startswith("```"):
-                in_code = not in_code
+            stripped = line.strip()
+            if in_math_fence:
+                if stripped == "```":
+                    in_math_fence = False
+                else:
+                    audit_math_expr(lineno, line)
                 continue
-            if in_code:
+            if in_other_code:
+                if stripped.startswith("```"):
+                    in_other_code = False
                 continue
-            if line.strip() == "$$":
-                in_disp = not in_disp
+            if stripped == "```math":
+                in_math_fence = True
+                math_fence_count += 1
                 continue
-            if in_disp:
-                for m in disallowed_pattern.finditer(line):
-                    disallowed_hits.append((lineno, m.group(0)))
-            else:
-                # Validate macro safety inside $`...`$ first, then mask them out
-                for bm in re.findall(r"\$`([^`]+)`\$", line):
-                    for m in disallowed_pattern.finditer(bm):
-                        disallowed_hits.append((lineno, m.group(0)))
-                masked_line = re.sub(r"\$`[^`]+`\$", "MATH", line)
-                if adj_punct_re.search(masked_line):
-                    gfm_syntax_hits.append((lineno, "adjacent-math-punct"))
-                if paren_close_re.search(masked_line):
-                    gfm_syntax_hits.append((lineno, "paren-before-close-paren"))
-                cleaned_em = re.sub(r"`[^`]*`", "", masked_line)
-                if em_math_re.search(cleaned_em):
-                    gfm_syntax_hits.append((lineno, "math-inside-em"))
-                for seg in re.findall(r"(?<!\\)\$([^$]+)(?<!\\)\$", cleaned_em):
-                    if seg.startswith(" ") or seg.endswith(" "):
-                        bad_inline_ws.append((lineno, seg[:40]))
-                    for m in disallowed_pattern.finditer(seg):
-                        disallowed_hits.append((lineno, m.group(0)))
+            if stripped.startswith("```"):
+                in_other_code = True
+                continue
+            if stripped == "$$":
+                bare_dd_count += 1
+                gfm_syntax_hits.append((lineno, "bare-$$-use-math-fence"))
+                continue
+
+            # Validate $`...`$ spans first, then mask them out
+            for bm in re.findall(r"\$`([^`]+)`\$", line):
+                audit_math_expr(lineno, bm)
+            masked_line = re.sub(r"\$`[^`]+`\$", "MATH", line)
+            if adj_punct_re.search(masked_line):
+                gfm_syntax_hits.append((lineno, "adjacent-math-punct"))
+            if paren_close_re.search(masked_line):
+                gfm_syntax_hits.append((lineno, "paren-before-close-paren"))
+            cleaned_em = re.sub(r"`[^`]*`", "", masked_line)
+            if em_math_re.search(cleaned_em):
+                gfm_syntax_hits.append((lineno, "math-inside-em"))
+            for seg in re.findall(r"(?<!\\)\$([^$]+)(?<!\\)\$", cleaned_em):
+                if seg.startswith(" ") or seg.endswith(" "):
+                    bad_inline_ws.append((lineno, seg[:40]))
+                if re.search(r"\\[^A-Za-z]", seg):
+                    gfm_syntax_hits.append((lineno, f"backslash-punct-in-plain-inline: {seg[:35]}"))
+                audit_math_expr(lineno, seg)
+
         macros_ok = (
             (len(disallowed_hits) == 0)
             and (len(bad_inline_ws) == 0)
             and (len(gfm_syntax_hits) == 0)
+            and (len(delim_hits) == 0)
+            and (bare_dd_count == 0)
         )
-        readme_ok = (dd_count == 108) and (sec3 == expected) and has_avatar and macros_ok
+        readme_ok = (math_fence_count == 54) and (sec3 == expected) and has_avatar and macros_ok
         ok = ok and readme_ok
         print(
             f"  [{'PASS' if readme_ok else 'FAIL'}] README.md parity: "
-            f"{dd_count // 2} display blocks, {len(sec3)}/54 labeled equations, "
+            f"{math_fence_count} ```math display blocks, {len(sec3)}/54 labeled equations, "
             f"avatar embedded={has_avatar}"
         )
         print(
             f"  [{'PASS' if macros_ok else 'FAIL'}] GitHub MathJax safety: "
             f"{len(disallowed_hits)} disallowed macros, "
             f"{len(bad_inline_ws)} padded inline-$ spans, "
-            f"{len(gfm_syntax_hits)} GFM delimiter traps"
+            f"{len(gfm_syntax_hits)} GFM delimiter/escape traps, "
+            f"{len(delim_hits)} \\left/\\right/brace errors"
         )
-        if disallowed_hits:
-            print(f"         Disallowed hits: {disallowed_hits[:10]}")
-        if bad_inline_ws:
-            print(f"         Padded inline-$ hits: {bad_inline_ws[:10]}")
-        if gfm_syntax_hits:
-            print(f"         GFM trap hits: {gfm_syntax_hits[:10]}")
+        for label, bucket in [
+            ("Disallowed hits", disallowed_hits),
+            ("Padded inline-$ hits", bad_inline_ws),
+            ("GFM trap hits", gfm_syntax_hits),
+            ("Delimiter hits", delim_hits),
+        ]:
+            if bucket:
+                print(f"         {label}: {bucket[:10]}")
     else:
         print("  [WARN] README.md not found in script directory")
 
