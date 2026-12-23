@@ -19,6 +19,7 @@
   <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.pdf"><img src="https://img.shields.io/badge/Manuskrip_PDF-12_Halaman-003366?style=for-the-badge" alt="Manuskrip PDF 12 Halaman"></a>
   <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.docx"><img src="https://img.shields.io/badge/Sumber_DOCX-Revisi_15-2EA44F?style=for-the-badge" alt="Sumber DOCX Revisi 15"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-10B981?style=for-the-badge" alt="Lisensi MIT"></a>
+  <a href="./verify_equations.py"><img src="https://img.shields.io/badge/Verifikasi_Python_3-PASS-059669?style=for-the-badge" alt="Verifikasi Python 3 PASS"></a>
   <a href="#iv-audit-konsistensi-matematis-notasi-dan-batas-domain"><img src="https://img.shields.io/badge/Audit_Persamaan-E01%E2%80%93E54-4F46E5?style=for-the-badge" alt="Audit Persamaan E01 sampai E54"></a>
 </p>
 
@@ -55,6 +56,7 @@
   - [A. Langkah yang Konsisten Secara Aljabar](#a-langkah-yang-konsisten-secara-aljabar)
   - [B. Temuan Aljabar, Tipografi, Notasi, dan Domain](#b-temuan-aljabar-tipografi-notasi-dan-domain)
   - [C. Ruang Lingkup Karya dan Batasan Klaim](#c-ruang-lingkup-karya-dan-batasan-klaim)
+  - [D. Verifikasi Reprodusibel Tanpa Dependensi Eksternal](#d-verifikasi-reprodusibel-tanpa-dependensi-eksternal)
 - [V. Indeks Lengkap Persamaan Manuskrip](#v-indeks-lengkap-persamaan-manuskrip)
 - [VI. Orisinalitas, Lisensi, dan Penutup](#vi-orisinalitas-lisensi-dan-penutup)
 
@@ -97,6 +99,7 @@ Repositori publik GitHub pada cabang utama `main` memuat tiga berkas asli (selai
 | `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf` | 303.408 | `7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D` | Ekspor PDF 1.7 (12 halaman, *Microsoft: Print To PDF*, `16:56:16 WIB`, 18 Des 2026) | Terverifikasi identik dengan GitHub `HEAD` |
 | `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 27.978 | `51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38` | Manuskrip OOXML primer (revisi ke-15, `16:54:00 WIB`, 18 Des 2026), sumber otoritatif OMML | Terverifikasi identik dengan GitHub `HEAD` |
 | `LICENSE` | 1.111 | `D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382` | Lisensi MIT (*Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.*) | Aktif pada repositori |
+| `verify_equations.py` | — | Diperbarui pada komit terbaru | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum*, residu aljabar, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
 | `README.md` | — | Diperbarui pada komit terbaru | Transkripsi kanonik, sinkronisasi revisi, dan audit matematis manuskrip | Disinkronkan ke manuskrip mutakhir |
 
 > **Catatan Nama Berkas Dokumentasi:** Sebelum pembaruan ini, repositori belum memiliki berkas `README.md` maupun `REDME.md`. Dokumentasi ini disimpan dengan nama standar GitHub `README.md` agar langsung dirender pada halaman utama repositori.
@@ -592,6 +595,25 @@ Pemeriksaan simbolik dan numerik (Python 3.9.13) mengonfirmasi bagian-bagian ber
 
 Demi kejujuran ilmiah, perlu dinyatakan secara tegas bahwa manuskrip 12 halaman ini merupakan **eksplorasi simbolik dan heuristik** yang menghubungkan selisih keliling/luas persegi–lingkaran, integral radial orde keempat $I_\zeta$, persamaan medan Einstein, prinsip ketidakpastian Heisenberg, serta ekspresi fungsi zeta Riemann. Di dalam berkas `.docx` dan `.pdf` repositori ini **tidak terdapat** pembuktian eksistensi dan kemulusan formal persamaan Navier-Stokes tiga dimensi tak termampatkan, dan **tidak terdapat** pembuktian Hipotesis Riemann (lokasi seluruh akar nontrivial $\zeta(s)$ pada garis kritis $\operatorname{Re}(s) = \frac{1}{2}$).
 
+### D. Verifikasi Reprodusibel Tanpa Dependensi Eksternal
+
+Seluruh pemeriksaan integritas berkas, residu aljabar Cabang A/B, substitusi Einstein dan Heisenberg, evaluasi numerik `T-01`, `T-05`, `T-08`, `T-10`, dan `T-11`, serta paritas jumlah persamaan pada `word/document.xml` dan `README.md` dapat direproduksi memakai pustaka standar Python 3:
+
+```bash
+python verify_equations.py
+```
+
+Ringkasan keluaran terverifikasi (Python 3.9.13):
+
+| Tahap Pemeriksaan | Cakupan | Hasil |
+| :--- | :--- | :--- |
+| `[1/6]` Integritas Aset | `.docx`, `.pdf`, `LICENSE` (ukuran bita & SHA-256) | `PASS` |
+| `[2/6]` Cabang A (`E01`–`E12`) | Reduksi $\frac{8}{30}=\frac{4}{15}$ dan inversi $\pi$–$\sigma$ ($I_\zeta$ positif & negatif) | `PASS` (residu maks. `7.105e-15`) |
+| `[3/6]` Cabang B (`E13`, `E19`–`E21`) | Substitusi akhir $4^{-2}\times 15 = \frac{15}{16}$ & laporan `T-01` | `PASS` (residu maks. `5.329e-15`) |
+| `[4/6]` Einstein & Heisenberg | `E22`–`E25` ($c=1$) dan `E26`–`E33` (invariansi tanda $I_\zeta$) | `PASS` (`6.776e-21` / rel. `2.028e-16`) |
+| `[5/6]` Audit Numerik | `T-05`, `T-08` ($\zeta(2),\zeta(4)$), `T-10`–`T-11` ($\operatorname{Si}(-\frac{1}{12})$) | Tercatat eksplisit (`[AUDIT]`) |
+| `[6/6]` Paritas OOXML & `README.md` | 54 persamaan (`P006`–`P113`), `P074`/`P087`/`P113`, 54 blok `$$` | `PASS` (`54/54`) |
+
 ---
 
 ## V. Indeks Lengkap Persamaan Manuskrip
@@ -674,7 +696,8 @@ Samuel-Navier-Stokes-Equation-Solution-2-and-Relation-with-Riemann-Hypotesis-Equ
 ├── LICENSE
 ├── README.md
 ├── Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx
-└── Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf
+├── Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf
+└── verify_equations.py
 ```
 
 Repositori ini didistribusikan di bawah ketentuan [**MIT License**](./LICENSE) — `Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.`

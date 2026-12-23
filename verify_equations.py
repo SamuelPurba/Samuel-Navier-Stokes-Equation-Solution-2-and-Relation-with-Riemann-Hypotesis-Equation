@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+verify_equations.py
+
+Zero-dependency verification and audit script for:
+"Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation"
+
+Author: Samuel Hasiholan Omega, S. Tr. T. (Samuel Hasiholan Omega Purba, S. Tr. T.)
+Affiliation: Teknik Elektro, Prodi Teknik Robotika dan Kecerdasan Buatan, Politeknik Negeri Batam
+Closing Attribution: Founder & C.E.O : BeruangLaut.ID
+License: MIT License (Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.)
+
+Verifies:
+  1. File integrity (exact byte sizes and SHA-256 digests) of the primary assets.
+  2. Algebraic consistency of Branch A (E01-E12), Branch B (E13, E19-E21),
+     Einstein Field Equations (E22-E25, c = 1), and Heisenberg Uncertainty
+     Principle (E26-E33), including negative and positive I_zeta sign cases.
+  3. Transparent numerical checks for audit findings T-01, T-04, T-05, T-07,
+     T-08, T-10, and T-11 without modifying any manuscript equation.
+  4. Direct OOXML structure verification of the .docx manuscript (54 equations,
+     P006-P113) and Markdown/LaTeX block parity in README.md.
+
+Usage:
+  python verify_equations.py
+"""
+
+import hashlib
+import math
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+DOCX_NAME = (
+    "Samuel – Navier Stokes Equation Solution 2 "
+    "and Relation with Riemann Hypotesis Equation.docx"
+)
+PDF_NAME = (
+    "Samuel – Navier Stokes Equation Solution 2 "
+    "and Relation with Riemann Hypotesis Equation.pdf"
+)
+LICENSE_NAME = "LICENSE"
+README_NAME = "README.md"
+
+EXPECTED_FILES = {
+    DOCX_NAME: (
+        27978,
+        "51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38",
+    ),
+    PDF_NAME: (
+        303408,
+        "7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D",
+    ),
+    LICENSE_NAME: (
+        1111,
+        "D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382",
+    ),
+}
+
+TOL = 1e-12
+NS = {
+    "w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main",
+    "m": "http://schemas.openxmlformats.org/officeDocument/2006/math",
+}
+
+
+def sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest().upper()
+
+
+def sine_integral_taylor(z, terms=20):
+    """Evaluate Si(z) = int_0^z (sin(x)/x) dx via convergent Maclaurin series."""
+    total = 0.0
+    for k in range(terms):
+        power = 2 * k + 1
+        total += ((-1) ** k) * (z ** power) / (power * math.factorial(power))
+    return total
+
+
+def check_assets():
+    print("[1/6] Repository Asset Integrity (Byte Size & SHA-256)")
+    ok = True
+    for name, (exp_size, exp_hash) in EXPECTED_FILES.items():
+        path = os.path.join(BASE_DIR, name)
+        if not os.path.isfile(path):
+            print(f"  [FAIL] Missing file: {name}")
+            ok = False
+            continue
+        actual_size = os.path.getsize(path)
+        actual_hash = sha256_file(path)
+        matched = (actual_size == exp_size) and (actual_hash == exp_hash)
+        status = "PASS" if matched else "FAIL"
+        print(f"  [{status}] {name} | {actual_size:,} bytes | {actual_hash[:16]}...")
+        if not matched:
+            print(f"         Expected: {exp_size:,} bytes | {exp_hash}")
+            ok = False
+    return ok
+
+
+def check_branch_a():
+    print("\n[2/6] Branch A: Perimeter Difference & pi-sigma Coupling (E01-E12)")
+    ok = True
+    max_res = 0.0
+    ratio_res = abs((8.0 / 30.0) - (4.0 / 15.0))
+    max_res = max(max_res, ratio_res)
+
+    for a in (0.5, 1.0, 7.5):
+        delta_p = (4.0 - math.pi) * a
+        pi_from_p = ((4.0 * a) - delta_p) / a
+        max_res = max(max_res, abs(pi_from_p - math.pi))
+
+        for i_zeta in (-0.25, -1.0 / 12.0, 0.35, 2.0):
+            sigma = ((8.0 * math.pi) / 30.0) * i_zeta
+            pi_sigma = (0.25 * 15.0 * sigma) * (i_zeta ** -1)
+            delta_p_back = (4.0 - pi_sigma) * a
+            max_res = max(
+                max_res,
+                abs(pi_sigma - math.pi),
+                abs(delta_p_back - delta_p),
+            )
+
+    passed = max_res < TOL
+    ok = ok and passed
+    print(f"  [{'PASS' if passed else 'FAIL'}] E01-E12 max residual = {max_res:.3e}")
+    print(f"  [INFO] 8/30 = 4/15 = {4.0 / 15.0:.15f}; 4^(-1) * 15 = {0.25 * 15.0:.2f}")
+    return ok
+
+
+def check_branch_b_and_t01():
+    print("\n[3/6] Branch B: Area Difference & Compact I_zeta (E13-E21, Audit T-01)")
+    ok = True
+    max_res = 0.0
+
+    for m in (0.5, 2.0, 5.0):
+        delta_l = (1.0 - (math.pi * 0.25)) * (m ** 2)
+        rhs_e15 = ((m ** 2) - delta_l) / (m ** 2)
+        # Check exact inversion E19 -> E13 yielding E20/E21
+        for i_zeta in (-1.0 / 12.0, 1.5):
+            sigma = ((8.0 * math.pi) / 30.0) * i_zeta
+            delta_l_e21 = (1.0 - ((4.0 ** -2) * 15.0 * sigma * (i_zeta ** -1))) * (m ** 2)
+            max_res = max(max_res, abs(delta_l_e21 - delta_l))
+        # Check E15 audit: missing factor of 4
+        max_res = max(max_res, abs((4.0 * rhs_e15) - math.pi))
+
+    passed = max_res < TOL
+    ok = ok and passed
+    rhs_unit = 1.0 - (1.0 - math.pi * 0.25)
+    print(f"  [{'PASS' if passed else 'FAIL'}] E13, E19-E21 max residual = {max_res:.3e}")
+    print(f"  [INFO] 4^(-2) * 15 = 15/16 = {15.0 / 16.0:.4f}; 1 - pi/4 = {1.0 - math.pi / 4.0:.15f}")
+    print(
+        f"  [AUDIT T-01] E15 RHS (m^2 - Delta_L)/m^2 = {rhs_unit:.15f} (= pi/4), "
+        f"not pi = {math.pi:.15f}"
+    )
+    return ok
+
+
+def check_einstein_and_heisenberg():
+    print("\n[4/6] Einstein (E22-E25, c=1) & Heisenberg (E26-E33)")
+    h = 6.62607015e-34
+    hbar = h / (2.0 * math.pi)
+    g_const = 6.67430e-11
+    t_mn = 1.23e4
+
+    max_ein = 0.0
+    max_hei = 0.0
+    for i_zeta in (-0.5, -1.0 / 12.0, 0.25, 3.0):
+        sigma = ((8.0 * math.pi) / 30.0) * i_zeta
+        # Einstein: 8 * 4^-1 * 15 = 30
+        g_std = 8.0 * math.pi * g_const * t_mn
+        g_e25 = ((30.0 * sigma) * (i_zeta ** -1)) * g_const * t_mn
+        max_ein = max(max_ein, abs(g_std - g_e25))
+
+        # Heisenberg: h / (4*pi) = h * (15*sigma)^-1 * I_zeta
+        bound_std = hbar / 2.0
+        bound_e33 = h * ((15.0 * sigma) ** -1) * i_zeta
+        max_hei = max(max_hei, abs(bound_std - bound_e33) / bound_std)
+
+    ein_ok = (8.0 * 0.25 * 15.0 == 30.0) and (max_ein < TOL)
+    hei_ok = (4.0 * 0.25 * 15.0 == 15.0) and (max_hei < TOL)
+    print(
+        f"  [{'PASS' if ein_ok else 'FAIL'}] E22-E25 (8 * 4^-1 * 15 = 30) "
+        f"max residual = {max_ein:.3e}"
+    )
+    print(
+        f"  [{'PASS' if hei_ok else 'FAIL'}] E26-E33 (4 * 4^-1 * 15 = 15) "
+        f"max relative residual = {max_hei:.3e}"
+    )
+    print("  [INFO] Sign check: sigma = (4*pi/15)*I_zeta shares I_zeta's sign, preserving h/(4*pi) > 0.")
+    return ein_ok and hei_ok
+
+
+def check_zeta_and_dirichlet_audit():
+    print("\n[5/6] Numerical Audit Checks: T-05, T-08, T-10, T-11")
+    # T-05: d/dt(m^2) + (d/dt(m^{m+2}))/m^m at m=2, dm/dt=1 vs m^2=4
+    m, m_dot = 2.0, 1.0
+    rhs_t05 = (2.0 * m * m_dot) + ((m ** 2) * m_dot * (math.log(m) + 1.0 + (2.0 / m)))
+    print(
+        f"  [AUDIT T-05] At m=2, dm/dt=1: d/dt(m^2) + d/dt(m^(m+2))/m^m = "
+        f"{rhs_t05:.6f} != m^2 = {m ** 2:.1f} (and = 0 if dm/dt = 0)"
+    )
+
+    # T-08: Dirichlet series zeta(s) for real s > 1
+    z2 = sum(1.0 / (n ** 2) for n in range(1, 20001))
+    z4 = sum(1.0 / (n ** 4) for n in range(1, 5001))
+    z2_exact = (math.pi ** 2) / 6.0
+    z4_exact = (math.pi ** 4) / 90.0
+    ok = (abs(z2 - z2_exact) < 1e-4) and (abs(z4 - z4_exact) < 1e-10)
+    print(
+        f"  [AUDIT T-08] zeta(2) = {z2:.6f} (exact pi^2/6 = {z2_exact:.6f}), "
+        f"zeta(4) = {z4:.12f} (exact pi^4/90 = {z4_exact:.12f})"
+    )
+    print("               Both finite & > 1 for Re(s) > 1; zeta(-1) = -1/12 is analytic continuation at s = -1.")
+
+    # T-10 & T-11: Sine integral Si(-1/12)
+    si_val = sine_integral_taylor(-1.0 / 12.0)
+    sin_si = math.sin(si_val)
+    two_sin_si = 2.0 * sin_si
+    print(f"  [AUDIT T-10] Si(-1/12)        = {si_val:.15f} (vs Si(inf) = pi/2 = {math.pi / 2.0:.15f})")
+    print(f"  [AUDIT T-10] sin(Si(-1/12))   = {sin_si:.15f} (vs sin(pi/2) = 1.0)")
+    print(f"  [AUDIT T-11] 2*sin(Si(-1/12)) = {two_sin_si:.15f} (vs 2*sin(pi/2) = 2.0, pi = {math.pi:.15f})")
+    return ok
+
+
+def check_docx_and_readme_sync():
+    print("\n[6/6] OOXML Manuscript (P006-P113) & README.md Parity")
+    docx_path = os.path.join(BASE_DIR, DOCX_NAME)
+    readme_path = os.path.join(BASE_DIR, README_NAME)
+    ok = True
+
+    with zipfile.ZipFile(docx_path) as archive:
+        root = ET.fromstring(archive.read("word/document.xml"))
+    body = root.find("w:body", NS)
+    math_indices = []
+    for idx, child in enumerate(body):
+        if child.findall(".//m:oMath", NS) or child.findall(".//m:oMathPara", NS):
+            math_indices.append(idx)
+
+    count_ok = len(math_indices) == 54 and math_indices[0] == 6 and math_indices[-1] == 113
+    ok = ok and count_ok
+    print(
+        f"  [{'PASS' if count_ok else 'FAIL'}] OOXML equations found: {len(math_indices)} "
+        f"(first=P{math_indices[0]:03d}, last=P{math_indices[-1]:03d})"
+    )
+
+    p074_txt = "".join(body[74].itertext())
+    p087_txt = "".join(body[87].itertext())
+    p113_xml = ET.tostring(body[113], encoding="unicode")
+    has_p074_pp = "+ +" in p074_txt
+    has_p087_pp = "+ +" in p087_txt
+    # In P113 XML, both sin(x)/x fractions should contain <m:t>sin</m:t> and <m:t>x</m:t>
+    sin_x_count = len(re.findall(r"<[^>]*t[^>]*>sin</[^>]*t>", p113_xml))
+    x_den_count = len(re.findall(r"<[^>]*t[^>]*>x</[^>]*t>", p113_xml))
+    print(
+        f"  [AUDIT T-04/T-07] P074 has '++': {has_p074_pp}; P087 has '++': {has_p087_pp}"
+    )
+    print(
+        f"  [AUDIT T-11] P113 OOXML intact: 'sin' tokens = {sin_x_count}, 'x' tokens = {x_den_count}"
+    )
+
+    if os.path.isfile(readme_path):
+        with open(readme_path, encoding="utf-8") as handle:
+            readme = handle.read()
+        lines = readme.splitlines()
+        dd_count = sum(1 for line in lines if line.strip() == "$$")
+        sec3 = re.findall(r"\*\*`\((E\d{2})\)`\s*—", readme)
+        expected = [f"E{n:02d}" for n in range(1, 55)]
+        readme_ok = (dd_count == 108) and (sec3 == expected)
+        ok = ok and readme_ok
+        print(
+            f"  [{'PASS' if readme_ok else 'FAIL'}] README.md parity: "
+            f"{dd_count // 2} display blocks, {len(sec3)}/54 labeled equations"
+        )
+    else:
+        print("  [WARN] README.md not found in script directory")
+
+    return ok
+
+
+def main():
+    print("=" * 72)
+    print("Verification & Audit: Samuel – Navier Stokes Equation Solution 2")
+    print("                      and Relation with Riemann Hypotesis Equation")
+    print("=" * 72)
+
+    results = [
+        check_assets(),
+        check_branch_a(),
+        check_branch_b_and_t01(),
+        check_einstein_and_heisenberg(),
+        check_zeta_and_dirichlet_audit(),
+        check_docx_and_readme_sync(),
+    ]
+
+    print("\n" + "=" * 72)
+    if all(results):
+        print("OVERALL STATUS: PASS (integrity & algebraically consistent checks verified;")
+        print("                manuscript audit findings T-01..T-11 reported explicitly)")
+        print("“Don’t doubt to be Great!”")
+        return 0
+    print("OVERALL STATUS: FAIL (see [FAIL] items above)")
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
