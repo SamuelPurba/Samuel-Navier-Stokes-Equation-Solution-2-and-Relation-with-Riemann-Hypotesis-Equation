@@ -49,12 +49,12 @@ AVATAR_NAME = "avatar_profile.png"
 
 EXPECTED_FILES = {
     DOCX_NAME: (
-        27978,
-        "51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38",
+        28033,
+        "70CD018E2D7C2F5318CCB4B1AB4F123F0432908456D307FD5918D8D1EE815629",
     ),
     PDF_NAME: (
-        303408,
-        "7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D",
+        303623,
+        "ACF060B256FD0696D2AED1CE343B66B04801ED1F25EDAC54A2FE7EEFAF8132F3",
     ),
     LICENSE_NAME: (
         1111,
@@ -357,12 +357,77 @@ def check_docx_and_readme_sync():
                     gfm_syntax_hits.append((lineno, f"backslash-punct-in-plain-inline: {seg[:35]}"))
                 audit_math_expr(lineno, seg)
 
+        # Also validate Mermaid and rich-display code fences (prevent "Unable to render rich display")
+        rich_display_hits = []
+        mermaid_blocks = 0
+        reserved_ids = {"end", "subgraph", "class", "style", "click", "default", "graph"}
+        unsupported_rich = {
+            "geojson", "topojson", "stl", "plantuml", "dot", "graphviz",
+            "vega", "vega-lite", "latex", "katex",
+        }
+        in_mermaid = False
+        in_other = False
+        in_m = False
+        mermaid_buf = []
+        mermaid_start = 0
+        for lineno, line in enumerate(lines, 1):
+            st = line.strip()
+            if in_m:
+                if st == "```":
+                    in_m = False
+                continue
+            if in_mermaid:
+                if st == "```":
+                    in_mermaid = False
+                    # Check labels and syntax rules inside Mermaid block
+                    for off, ml in enumerate(mermaid_buf):
+                        ml_no = mermaid_start + off
+                        if any(ord(ch) > 127 for ch in ml):
+                            rich_display_hits.append((ml_no, "mermaid-non-ascii"))
+                        if any(q in ml for q in ("\u201c", "\u201d", "\u2018", "\u2019")):
+                            rich_display_hits.append((ml_no, "mermaid-smart-quote"))
+                        if ml.count('"') % 2 != 0:
+                            rich_display_hits.append((ml_no, "mermaid-unbalanced-quote"))
+                        for lbl in re.findall(r'"([^"]*)"', ml):
+                            if re.search(r"<[^>]+>", lbl):
+                                rich_display_hits.append((ml_no, f"mermaid-html-tag: {lbl[:30]}"))
+                            if re.search(r"[|&<>^;#]", lbl):
+                                rich_display_hits.append((ml_no, f"mermaid-unsafe-char: {lbl[:30]}"))
+                        for nid in re.findall(r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*\[", ml):
+                            if nid.lower() in reserved_ids:
+                                rich_display_hits.append((ml_no, f"mermaid-reserved-id: {nid}"))
+                    mermaid_buf = []
+                else:
+                    mermaid_buf.append(line)
+                continue
+            if in_other:
+                if st.startswith("```"):
+                    in_other = False
+                continue
+            if st == "```math":
+                in_m = True
+                continue
+            if st == "```mermaid":
+                in_mermaid = True
+                mermaid_blocks += 1
+                mermaid_start = lineno + 1
+                continue
+            if st.startswith("```"):
+                lang = st[3:].strip().lower()
+                if lang in unsupported_rich:
+                    rich_display_hits.append((lineno, f"unsupported-rich-fence: {lang}"))
+                in_other = True
+        if in_mermaid or in_m or in_other:
+            rich_display_hits.append((len(lines), "unclosed-code-fence"))
+
+        rich_ok = len(rich_display_hits) == 0
         macros_ok = (
             (len(disallowed_hits) == 0)
             and (len(bad_inline_ws) == 0)
             and (len(gfm_syntax_hits) == 0)
             and (len(delim_hits) == 0)
             and (bare_dd_count == 0)
+            and rich_ok
         )
         readme_ok = (math_fence_count == 54) and (sec3 == expected) and has_avatar and macros_ok
         ok = ok and readme_ok
@@ -378,11 +443,16 @@ def check_docx_and_readme_sync():
             f"{len(gfm_syntax_hits)} GFM delimiter/escape traps, "
             f"{len(delim_hits)} \\left/\\right/brace errors"
         )
+        print(
+            f"  [{'PASS' if rich_ok else 'FAIL'}] Mermaid & rich-display safety: "
+            f"{mermaid_blocks} mermaid block(s), {len(rich_display_hits)} hazard(s)"
+        )
         for label, bucket in [
             ("Disallowed hits", disallowed_hits),
             ("Padded inline-$ hits", bad_inline_ws),
             ("GFM trap hits", gfm_syntax_hits),
             ("Delimiter hits", delim_hits),
+            ("Rich-display hits", rich_display_hits),
         ]:
             if bucket:
                 print(f"         {label}: {bucket[:10]}")

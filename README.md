@@ -9,9 +9,9 @@
 
 <p>
   <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.pdf"><img src="https://img.shields.io/badge/Manuskrip_PDF-12_Halaman-003366?style=for-the-badge" alt="Manuskrip PDF 12 Halaman"></a>
-  <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.docx"><img src="https://img.shields.io/badge/Sumber_DOCX-Revisi_15-2EA44F?style=for-the-badge" alt="Sumber DOCX Revisi 15"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/Lisensi-MIT-10B981?style=for-the-badge" alt="Lisensi MIT"></a>
-  <a href="./verify_equations.py"><img src="https://img.shields.io/badge/Verifikasi_Python_3-PASS-059669?style=for-the-badge" alt="Verifikasi Python 3 PASS"></a>
+  <a href="./Samuel%20%E2%80%93%20Navier%20Stokes%20Equation%20Solution%202%20and%20Relation%20with%20Riemann%20Hypotesis%20Equation.docx"><img src="https://img.shields.io/badge/Sumber_DOCX-Revisi_16-2EA44F?style=for-the-badge" alt="Sumber DOCX Revisi 16"></a>
+  <a href="#vi-orisinalitas-lisensi-dan-penutup"><img src="https://img.shields.io/badge/Lisensi-MIT-10B981?style=for-the-badge" alt="Lisensi MIT"></a>
+  <a href="./verify_equations.py"><img src="https://img.shields.io/badge/Verifikasi_Matematis-E01%E2%80%93E54_PASS-059669?style=for-the-badge" alt="Verifikasi Matematis E01 sampai E54 PASS"></a>
   <a href="#iv-audit-konsistensi-matematis-notasi-dan-batas-domain"><img src="https://img.shields.io/badge/Audit_Persamaan-E01%E2%80%93E54-4F46E5?style=for-the-badge" alt="Audit Persamaan E01 sampai E54"></a>
 </p>
 
@@ -80,9 +80,9 @@
 
 ## Abstrak
 
-Manuskrip **Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation** merupakan karya ilmiah asli oleh **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Teknik Elektro, Program Studi Teknik Robotika dan Kecerdasan Buatan, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Dokumen primer tersebut terdiri atas 12 halaman (Halaman 1–12, revisi OOXML ke-15, 18 Desember 2026) dan memuat 54 persamaan terpisah bernomor urut `E01`–`E54` di antara bagian judul, afiliasi penulis, dan penutup.
+Manuskrip **Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation** merupakan karya ilmiah asli oleh **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Teknik Elektro, Program Studi Teknik Robotika dan Kecerdasan Buatan, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Dokumen primer tersebut terdiri atas 12 halaman (Halaman 1–12, revisi OOXML ke-16, 25 Desember 2026) dan memuat 54 persamaan terpisah bernomor urut `E01`–`E54` di antara bagian judul, afiliasi penulis, dan penutup.
 
-Rangkaian formulasi dalam manuskrip mencakup delapan bagian berurutan: (1) identitas selisih keliling persegi dan lingkaran $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ yang dipasangkan dengan relasi $\sigma\text{–}\pi$ melalui integral $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$; (2) identitas selisih luas $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \times 4^{-1}) \times m^2$ beserta singkatan $I_\zeta$; (3) substitusi ekspresi $\pi$ ke dalam persamaan medan Einstein $G_{\mu\nu} = 8\pi G T_{\mu\nu}$; (4) substitusi ekspresi $\pi$ ke dalam prinsip ketidakpastian Heisenberg $\Delta x \times \Delta p \ge \frac{\hbar}{2}$; (5) penulisan ulang faktor $m^2$ menggunakan struktur binomial dan turunan waktu $\frac{d}{dt}$; (6) penulisan $(x - y)^n$ dan $x^n$ dengan operator $\sum \lim_{x \to (\zeta(s) = -1/12)}$; (7) penerapan deret $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ untuk $\mathrm{Re}(s) > 1$ hingga batas evaluasi $\zeta(s) = -\frac{1}{12}$; serta (8) hubungan dengan persamaan fungsional Riemann melalui faktor $\Gamma(1-s)\zeta(1-s)$ dan substitusi integral sinus $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$. Selain transkripsi verbatim seluruh persamaan dari sumber `.docx` dan pemeriksaan halaman demi halaman terhadap `.pdf`, dokumen ini menyajikan audit terbuka mengenai konsistensi aljabar, notasi, tipografi, dan batas domain tanpa mengubah atau menambah klaim matematis manuskrip asli. Audit independen tersebut mencatat 11 temuan aljabar, tipografi, notasi, dan batas domain (`T-01`–`T-11`), sekaligus menegaskan bahwa karya ini merupakan eksplorasi simbolik–heuristik dan bukan pembuktian formal persamaan Navier-Stokes tiga dimensi maupun Hipotesis Riemann.
+Rangkaian formulasi dalam manuskrip mencakup delapan bagian berurutan: (1) identitas selisih keliling persegi dan lingkaran $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ yang dipasangkan dengan relasi $\sigma\text{–}\pi$ melalui integral $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$; (2) identitas selisih luas $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \times 4^{-1}) \times m^2$ beserta singkatan $I_\zeta$; (3) substitusi ekspresi $\pi$ ke dalam persamaan medan Einstein $G_{\mu\nu} = 8\pi G T_{\mu\nu}$; (4) substitusi ekspresi $\pi$ ke dalam prinsip ketidakpastian Heisenberg $\Delta x \times \Delta p \ge \frac{\hbar}{2}$; (5) penulisan ulang faktor $m^2$ menggunakan struktur binomial dan turunan waktu $\frac{d}{dt}$; (6) penulisan $(x - y)^n$ dan $x^n$ dengan operator $\sum \lim_{x \to (\zeta(s) = -1/12)}$; (7) penerapan deret $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ untuk $\mathrm{Re}(s) > 1$ hingga batas evaluasi $\zeta(s) = -\frac{1}{12}$; serta (8) hubungan dengan persamaan fungsional Riemann melalui faktor $\Gamma(1-s)\zeta(1-s)$ dan substitusi integral sinus $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$ pada syarat domain $\mathrm{Re}(s) > 1$. Selain transkripsi verbatim seluruh persamaan dari sumber `.docx` dan pemeriksaan halaman demi halaman terhadap `.pdf`, dokumen ini menyajikan audit terbuka mengenai konsistensi aljabar, notasi, tipografi, dan batas domain tanpa mengubah atau menambah klaim matematis manuskrip asli. Audit independen tersebut mencatat 11 temuan aljabar, tipografi, notasi, dan batas domain (`T-01`–`T-11`), sekaligus menegaskan bahwa karya ini merupakan eksplorasi simbolik dan heuristik, bukan pembuktian formal persamaan Navier-Stokes tiga dimensi maupun Hipotesis Riemann.
 
 **Kata Kunci:** diferensial batas geometris, fungsi zeta Riemann, integral radial orde keempat, persamaan medan Einstein, persamaan Navier-Stokes, prinsip ketidakpastian Heisenberg.
 
@@ -90,9 +90,9 @@ Rangkaian formulasi dalam manuskrip mencakup delapan bagian berurutan: (1) ident
 
 ## Abstract
 
-The manuscript **"Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation"** is an original mathematical work by sole author **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Department of Electrical Engineering, Robotics and Artificial Intelligence Engineering Study Program, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Spanning 12 PDF pages (OOXML Revision 15, 18 December 2026), the primary document presents 54 sequential display equations (`E01`–`E54`) framed by title, institutional affiliation, and closing attribution blocks.
+The manuscript **"Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation"** is an original mathematical work by sole author **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Department of Electrical Engineering, Robotics and Artificial Intelligence Engineering Study Program, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Spanning 12 PDF pages (OOXML Revision 16, 25 December 2026), the primary document presents 54 sequential display equations (`E01`–`E54`) framed by title, institutional affiliation, and closing attribution blocks.
 
-The symbolic formulation develops across eight consecutive sections: (1) the square–circle perimeter difference $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ coupled with the $\pi\text{–}\sigma$ relation via $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$; (2) the area difference $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \times 4^{-1}) \times m^2$ and the compact integral notation $I_\zeta$; (3) substitution of $\pi$ into the Einstein field equations $G_{\mu\nu} = 8\pi G T_{\mu\nu}$; (4) substitution of $\pi$ into Heisenberg's uncertainty principle $\Delta x \times \Delta p \ge \frac{\hbar}{2}$; (5) reformulation of $m^2$ through binomial sums and temporal-derivative terms; (6) limit–summation representations of $(x - y)^n$ and $x^n$ as $x \to (\zeta(s) = -1/12)$; (7) evaluation of $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ ($\mathrm{Re}(s) > 1$) under the symbolic bound $\zeta(s) = -\frac{1}{12}$; and (8) relations incorporating $\Gamma(1-s)\zeta(1-s)$ and $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$. Every equation is transcribed verbatim from the `.docx` OMML structure and verified page by page against the rendered `.pdf`, alongside an explicit audit of algebraic consistency, typographical artifacts, notational conventions, and domain validity. The independent audit identifies 11 algebraic, typographical, notational, and domain-validity findings (`T-01`–`T-11`), clarifying that the manuscript constitutes a symbolic–heuristic exploration rather than a formal proof of the 3D Navier–Stokes equations or the Riemann Hypothesis.
+The symbolic formulation develops across eight consecutive sections: (1) the square–circle perimeter difference $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ coupled with the $\pi\text{–}\sigma$ relation via $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$; (2) the area difference $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \times 4^{-1}) \times m^2$ and the compact integral notation $I_\zeta$; (3) substitution of $\pi$ into the Einstein field equations $G_{\mu\nu} = 8\pi G T_{\mu\nu}$; (4) substitution of $\pi$ into Heisenberg's uncertainty principle $\Delta x \times \Delta p \ge \frac{\hbar}{2}$; (5) reformulation of $m^2$ through binomial sums and temporal-derivative terms; (6) limit–summation representations of $(x - y)^n$ and $x^n$ as $x \to (\zeta(s) = -1/12)$; (7) evaluation of $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ ($\mathrm{Re}(s) > 1$) under the symbolic bound $\zeta(s) = -\frac{1}{12}$; and (8) relations incorporating $\Gamma(1-s)\zeta(1-s)$ and $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$ under the stated $\mathrm{Re}(s) > 1$ condition. Every equation is transcribed verbatim from the `.docx` OMML structure and verified page by page against the rendered `.pdf`, alongside an explicit audit of algebraic consistency, typographical artifacts, notational conventions, and domain validity. The independent audit identifies 11 algebraic, typographical, notational, and domain-validity findings (`T-01`–`T-11`), clarifying that the manuscript constitutes a symbolic–heuristic exploration rather than a formal proof of the 3D Navier–Stokes equations or the Riemann Hypothesis.
 
 **Keywords:** Einstein field equations, fourth-order radial integral, geometric difference identities, Heisenberg uncertainty principle, Navier–Stokes equations, Riemann zeta function.
 
@@ -102,7 +102,7 @@ The symbolic formulation develops across eight consecutive sections: (1) the squ
 
 ### A. Identitas dan Integritas Berkas Repositori
 
-Repositori publik pada cabang utama `main` memuat manuskrip primer (`.pdf` dan `.docx`), lisensi MIT, foto profil resmi penulis, skrip verifikasi Python 3, serta dokumentasi `README.md` ini. Seluruh ukuran bita dan nilai *checksum* SHA-256 pada **Tabel I** diukur langsung dari berkas repositori.
+Repositori GitHub pada cabang utama `main` memuat enam berkas kanonik: manuskrip primer (`.pdf` dan `.docx` Revisi 16), lisensi (`LICENSE`), foto profil resmi penulis (`avatar_profile.png`), skrip verifikasi Python 3 (`verify_equations.py`), serta dokumentasi `README.md` ini. Seluruh ukuran bita dan nilai *checksum* SHA-256 pada **Tabel I** diukur langsung dari berkas mutakhir.
 
 <div align="center">
 
@@ -112,18 +112,18 @@ Repositori publik pada cabang utama `main` memuat manuskrip primer (`.pdf` dan `
 
 | Nama Berkas | Ukuran (Bita) | Nilai *Checksum* SHA-256 | Keterangan dan Peran | Status |
 | :--- | ---: | :--- | :--- | :--- |
-| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf` | 303.408 | `7E564C2841AC0356A663C2AC8864ECFCDC65928E6FA721C30028C7312F8A781D` | Ekspor PDF 1.7 (12 halaman, *Microsoft: Print To PDF*, 16:56:16 WIB, 18 Desember 2026) | Manuskrip PDF 12 halaman; terverifikasi |
-| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 27.978 | `51824762C1B382CABA5E7D967A7DCBE602F88DBCD7D8730D584DEB21F7FB1B38` | Manuskrip OOXML primer (Revisi 15, 16:54:00 WIB, 18 Desember 2026), sumber otoritatif OMML | Manuskrip OOXML primer; terverifikasi |
-| `LICENSE` | 1.111 (CRLF) / 1.090 (LF) | `D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382` (CRLF) / `A20661B3F60D65EB52B9F6AD7D07F4341B9C64FD24EB26C0642B457CE3DDBEE8` (LF) | Lisensi MIT (*Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.*) | Aktif pada repositori |
+| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.pdf` | 303.623 | `ACF060B256FD0696D2AED1CE343B66B04801ED1F25EDAC54A2FE7EEFAF8132F3` | Ekspor PDF 1.7 (12 halaman, *Microsoft: Print To PDF*, 17:31:03 WIB, 25 Desember 2026) | Manuskrip PDF 12 halaman (Revisi 16); terverifikasi (`PASS`) |
+| `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 28.033 | `70CD018E2D7C2F5318CCB4B1AB4F123F0432908456D307FD5918D8D1EE815629` | Manuskrip OOXML primer (Revisi 16, diubah 13:29:00 WIB dan tersimpan di disk 13:30:01 WIB, 25 Desember 2026), sumber otoritatif OMML | Manuskrip OOXML primer (Revisi 16); terverifikasi (`PASS`) |
+| `LICENSE` | 1.111 (CRLF) / 1.090 (LF) | `D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382` (CRLF) / `A20661B3F60D65EB52B9F6AD7D07F4341B9C64FD24EB26C0642B457CE3DDBEE8` (LF) | Lisensi MIT (*Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.*) | Aktif pada repositori (`PASS`) |
 | `avatar_profile.png` | 155.730 | `474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA` | Foto profil resmi penulis (Politeknik Negeri Batam) untuk tajuk `README.md` | Terverifikasi (`PASS`) |
-| `verify_equations.py` | 16.515 (LF) / 16.936 (CRLF) | `032466C0E14B34ADA26137B07E735A07E77334B9045B523FC470A1CAB1F3DE38` (LF) / `16D672E4A800710F4E36C554FC3BB1742EE597515107FC0130DA527F3AF2526F` (CRLF) | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum*, residu aljabar, keamanan MathJax GFM, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
-| `README.md` | — | — | Dokumentasi utama, transkripsi kanonik `E01`–`E54`, dan laporan audit matematis | Aktif pada repositori |
+| `verify_equations.py` | 19.817 (LF) / 20.308 (CRLF) | `F4DB438FBBA8822EE1F161CFBFF556060A2F471CA2B4A7CDDC98B6AF58B3C38B` (LF) / `D6FD0BE70C47E04C724150663083439DC96CF7FD473654B8381682676E5FA13B` (CRLF) | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum* Revisi 16, residu aljabar, keamanan MathJax GFM, keamanan diagram Mermaid, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
+| `README.md` | — | — | Dokumentasi utama, transkripsi kanonik `E01`–`E54`, dan laporan audit matematis (diselaraskan ke Revisi 16) | Terverifikasi (Revisi 16) |
 
-> **Catatan Akhir Baris (*Line Ending*):** Pada repositori Git, berkas teks tersimpan sebagai objek *blob* Git berformat LF, sedangkan pada *checkout* Windows dengan konfigurasi `core.autocrlf=true` akhir baris dikonversi menjadi CRLF dengan isi kode dan teks yang identik. Untuk `LICENSE`, *checkout* Windows (CRLF) berukuran 1.111 bita (SHA-256 `D74AB4BE...`), sedangkan *blob* Git (LF) berukuran 1.090 bita (SHA-256 `A20661B3...`). Untuk `verify_equations.py`, *blob* Git (LF) berukuran 16.515 bita (SHA-256 `032466C0...`), sedangkan *checkout* Windows (CRLF) berukuran 16.936 bita (SHA-256 `16D672E4...`).
+> **Catatan Akhir Baris (*Line Ending*):** Pada repositori GitHub, `verify_equations.py` tersimpan berformat LF (19.817 bita, SHA-256 `F4DB438F...`; padanan CRLF berukuran 20.308 bita dengan SHA-256 `D6FD0BE7...`), dan `LICENSE` tercatat 1.111 bita (CRLF) / 1.090 bita (LF). Nilai *checksum* diri `README.md` tidak ditanamkan di dalam berkas ini sendiri.
 
 ### B. Perbandingan Draf Lokal Awal terhadap Manuskrip Mutakhir
 
-Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hyptotesis Equation.pdf.docx`, 27.087 bita, revisi ke-9, 16:02:00 WIB, 18 Desember 2026, SHA-256 `92438E5AAF426F6B42BF6EC66CD8BF88C17E078919E6CB0C646564369D973814`). Draf awal tersebut **tidak** diunggah ke GitHub dan **tidak** dijadikan rujukan utama. **Tabel II** mencatat seluruh perbedaan faktual antara draf awal dan manuskrip mutakhir.
+Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hyptotesis Equation.pdf.docx`, 27.087 bita, revisi ke-9, 16:02:00 WIB, 18 Desember 2026, SHA-256 `92438E5AAF426F6B42BF6EC66CD8BF88C17E078919E6CB0C646564369D973814`). Draf awal tersebut **tidak** dijadikan rujukan utama. **Tabel II** mencatat seluruh perbedaan faktual antara draf awal dan manuskrip mutakhir.
 
 <div align="center">
 
@@ -131,11 +131,11 @@ Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stok
 
 </div>
 
-| Aspek | Draf Lokal Awal (Revisi 9, 16:02 WIB) | Manuskrip Mutakhir (Revisi 15, 16:54 WIB / PDF 16:56 WIB) | Dampak Sinkronisasi |
+| Aspek | Draf Lokal Awal (Revisi 9, 16:02 WIB) | Manuskrip Mutakhir (Revisi 16, 13:29 WIB / PDF 17:31 WIB, 25 Desember 2026) | Dampak Sinkronisasi |
 | :--- | :--- | :--- | :--- |
 | Ejaan nama berkas | `Hyptotesis` (salah tik) | `Hypotesis` (konsisten dengan judul dan repositori) | Seluruh tautan menggunakan nama berkas mutakhir |
 | Eksponen pada `E45`–`E48`, `E51` (`P095`–`P101`, `P107`) | Menggunakan $(-1)^s y^s$ (`P095`) dan $(-1)^s x^s$ (`P097`–`P101`, `P107`) | Diubah menjadi $(-1)^k x^k$ secara seragam di kelima persamaan | `README.md` memakai $(-1)^k x^k$ |
-| Persamaan akhir `P109`, `P111`, `P113` (`E52`–`E54`) | Belum ada; berakhir pada versi alternatif `P109` (ekspansi sumasi rekursif) | Ditambahkan tiga persamaan fungsional Riemann, $\Gamma(1-s)\zeta(1-s)$, dan $`\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx`$ | Seluruh `E52`–`E54` ditambahkan penuh |
+| Persamaan akhir `P109`, `P111`, `P113` (`E52`–`E54`) | Belum ada; berakhir pada versi alternatif `P109` (ekspansi sumasi rekursif) | Ditambahkan pada Revisi 15 (tiga persamaan fungsional Riemann, $\Gamma(1-s)\zeta(1-s)$, dan $`\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx`$), lalu dilengkapi akhiran syarat domain $(\mathrm{Re}(s) > 1)$ pada Revisi 16 | Seluruh `E52`–`E54` diselaraskan penuh dengan Revisi 16 |
 | Spasi kutipan penutup | `“ Don’t doubt to be Great!”` | `“Don’t doubt to be Great!”` | Kutipan penutup mengikuti versi mutakhir |
 
 ---
@@ -156,11 +156,11 @@ Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stok
 | :--- | :--- | :--- |
 | $a$ | Panjang sisi persegi dan diameter lingkaran dalam (*inscribed circle*) pada analisis keliling | `E01`, `E03`–`E12` |
 | $m$ | Panjang sisi persegi dan diameter lingkaran dalam pada analisis luas | `E13`, `E15`–`E21`, `E34`–`E38` |
-| $`P_{\text{Square}},\; P_{\text{Circle}}`$ | Keliling persegi ($4a$) dan keliling lingkaran dalam ($\pi a$) | `E01`, `E03`–`E12` |
-| $`L_{\text{Square}},\; L_{\text{Circle}}`$ | Luas persegi ($m^2$) dan luas lingkaran dalam ($\frac{\pi}{4}m^2$) | `E13`, `E15`–`E21`, `E34`–`E38` |
+| $`P_{(\text{Square})},\; P_{(\text{Circle})}`$ | Keliling persegi ($4a$) dan keliling lingkaran dalam ($\pi a$) | `E01`, `E03`–`E12` |
+| $`L_{(\text{Square})},\; L_{(\text{Circle})}`$ | Luas persegi ($m^2$) dan luas lingkaran dalam ($\frac{\pi}{4}m^2$) | `E13`, `E15`–`E21`, `E34`–`E38` |
 | $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})}$ | Selisih keliling persegi terhadap keliling lingkaran dalam | `E01`, `E03`–`E08`, `E11`–`E12` |
 | $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})}$ | Selisih luas persegi terhadap luas lingkaran dalam | `E13`, `E15`–`E18`, `E20`–`E21`, `E34`–`E38` |
-| $\pi$ | Konstanta rasio keliling terhadap diameter lingkaran ($\pi \approx 3{,}141592653589793$) | `E01`–`E19`, `E22`–`E23`, `E26`, `E28`–`E29`, `E34`–`E36`, `E52`–`E53` |
+| $\pi$ | Konstanta rasio keliling terhadap diameter lingkaran ($\pi \approx 3.141592653589793$) | `E01`–`E19`, `E22`–`E23`, `E26`, `E28`–`E29`, `E34`–`E36`, `E52`–`E53` |
 | $\sigma$ | Parameter skalar yang dikaitkan dengan $\pi$ dan integral radial orde keempat | `E02`, `E04`–`E06`, `E08`–`E10`, `E12`, `E14`, `E16`–`E21`, `E23`–`E26`, `E30`–`E33`, `E37`–`E38` |
 | $`r,\; f(r)`$ | Variabel integrasi radial dan fungsi integran orde keempat $r^4 f(r)$ (tidak didefinisikan eksplisit pada teks manuskrip) | `E02`, `E04`–`E06`, `E08`–`E10`, `E12`, `E14`, `E16`–`E20`, `E23`–`E26`, `E30`–`E31`, `E37`–`E38` |
 | $I_\zeta$ | Notasi ringkas yang diperkenalkan untuk $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$ | `E21`, `E32`, `E33` |
@@ -171,7 +171,7 @@ Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stok
 | $`\Delta x,\; \Delta p`$ | Ketidakpastian posisi dan ketidakpastian momentum | `E27`–`E33` |
 | $`h,\; \hbar`$ | Konstanta Planck dan konstanta Planck tereduksi ($\hbar = \frac{h}{2\pi}$) | `E27`–`E33` |
 | $\Gamma$ | Fungsi gamma Euler (ditulis $\Gamma \times (1 - s)$ pada manuskrip; bentuk baku: $`\Gamma(1 - s)`$) | `E52`–`E54` |
-| $\mathrm{Re}(s)$ | Bagian real bilangan kompleks $s$ (ditulis $\mathcal{R}e(s)$ pada manuskrip) | `E44`–`E51` |
+| $\mathrm{Re}(s)$ | Bagian real bilangan kompleks $s$ (ditulis $\mathcal{R}e(s)$ pada manuskrip) | `E44`–`E54` |
 | $\mathrm{Si}(z)$ | Fungsi *sine integral* $`\int_{0}^{z} \frac{\sin x}{x}\,dx`$ (digunakan pada bagian audit untuk evaluasi `E53`–`E54`) | Audit Bagian IV |
 
 ### B. Konvensi Pengindeksan dan Ejaan Kanonik
@@ -189,15 +189,17 @@ Pada direktori kerja lokal juga terdapat draf terdahulu (`Samuel – Navier Stok
 ### A. Peta Aliran Derivasi
 
 ```mermaid
-flowchart LR
-    A["Cabang A: Keliling (E01-E12)<br/>Hal. 1-3 | P006-P028"] --> B["Cabang B: Luas & I_zeta (E13-E21)<br/>Hal. 3-5 | P030-P046"]
-    B --> C["Medan Einstein (E22-E25)<br/>Hal. 5 | P048-P054"]
-    C --> D["Heisenberg (E26-E33)<br/>Hal. 5-6 | P056-P070"]
-    D --> E["Ekspansi Binomial m^2 (E34-E38)<br/>Hal. 7-8 | P072-P080"]
-    E --> F["Limit-Sumasi Zeta (E39-E43)<br/>Hal. 8-9 | P082-P091"]
-    F --> G["Deret Zeta Re(s)>1 (E44-E50)<br/>Hal. 9-10 | P093-P105"]
-    G --> H["Fungsional & Integral Sinus (E51-E54)<br/>Hal. 11-12 | P107-P113"]
+flowchart TD
+    A["Cabang A - Keliling, E01-E12, Hal. 1-3, P006-P028"] --> B["Cabang B - Luas dan I_zeta, E13-E21, Hal. 3-5, P030-P046"]
+    B --> C["Medan Einstein, E22-E25, Hal. 5, P048-P054"]
+    C --> D["Heisenberg, E26-E33, Hal. 5-6, P056-P070"]
+    D --> E["Ekspansi Binomial m kuadrat, E34-E38, Hal. 7-8, P072-P080"]
+    E --> F["Limit-Sumasi Zeta, E39-E43, Hal. 8-9, P082-P091"]
+    F --> G["Deret Zeta Re(s) lebih dari 1, E44-E50, Hal. 9-10, P093-P105"]
+    G --> H["Fungsional dan Integral Sinus, Re(s) lebih dari 1, E51-E54, Hal. 11-12, P107-P113"]
 ```
+
+Ringkasan alur: Cabang A (`E01`–`E12`, Hal. 1–3) → Cabang B (`E13`–`E21`, Hal. 3–5) → Medan Einstein (`E22`–`E25`, Hal. 5) → Heisenberg (`E26`–`E33`, Hal. 5–6) → Ekspansi Binomial $m^2$ (`E34`–`E38`, Hal. 7–8) → Limit–Sumasi Zeta (`E39`–`E43`, Hal. 8–9) → Deret Zeta $\mathrm{Re}(s) > 1$ (`E44`–`E50`, Hal. 9–10) → Fungsional & Integral Sinus $\mathrm{Re}(s) > 1$ (`E51`–`E54`, Hal. 11–12).
 
 ---
 
@@ -545,7 +547,7 @@ Pada Halaman 9–10 (`P093`–`P105`), penyebut $n^s$ pada deret Riemann $\zeta(
 
 ### I. Persamaan Fungsional Riemann, Gamma, dan Integral Sinus (`E51`–`E54`)
 
-Tiga persamaan terakhir (`E52`–`E54`, Halaman 11–12, `P109`–`P113`) merupakan penambahan baru pada manuskrip mutakhir revisi ke-15. Bagian ini mengaitkan operator limit–sumasi $\zeta(s)$ dengan struktur persamaan fungsional Riemann (faktor $2^s$, $\pi^{s-1}$, $\sin(\cdot)$, $\Gamma(1-s)$, dan $`\zeta(1-s)`$) serta integral sinus $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$.
+Tiga persamaan terakhir (`E52`–`E54`, Halaman 11–12, `P109`–`P113`) pertama kali ditambahkan pada manuskrip revisi ke-15 dan pada revisi mutakhir ke-16 dilengkapi akhiran syarat domain $(\mathrm{Re}(s) > 1)$. Bagian ini mengaitkan operator limit–sumasi $\zeta(s)$ dengan struktur persamaan fungsional Riemann (faktor $2^s$, $\pi^{s-1}$, $\sin(\cdot)$, $\Gamma(1-s)$, dan $`\zeta(1-s)`$) serta integral sinus $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$.
 
 **`(E51)` — Halaman 11, `P107`:**
 
@@ -556,19 +558,19 @@ Tiga persamaan terakhir (`E52`–`E54`, Halaman 11–12, `P109`–`P113`) merupa
 **`(E52)` — Halaman 11, `P109`:** (Lihat catatan Audit `T-09` mengenai argumen $\sin(\pi/2)$ vs $\sin(\pi s / 2)$ dan notasi $\Gamma \times (1 - s)$, $\zeta \times (1 - s)$.)
 
 ```math
-\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \pi^{(s - 1)} \times \sin\left(\frac{\pi}{2}\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right)
+\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \pi^{(s - 1)} \times \sin\left(\frac{\pi}{2}\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right) \quad \left(\mathrm{Re}(s) > 1\right)
 ```
 
 **`(E53)` — Halaman 11, `P111`:** (Lihat catatan Audit `T-10` mengenai evaluasi batas atas $-\frac{1}{12}$ pada integral Dirichlet.)
 
 ```math
-\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \pi^{(s - 1)} \times \sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right)
+\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \pi^{(s - 1)} \times \sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right) \quad \left(\mathrm{Re}(s) > 1\right)
 ```
 
-**`(E54)` — Halaman 11–12, `P113`:** (Lihat catatan Audit `T-11` mengenai penggantian $\pi$ oleh $2 \sin(\mathrm{Si}(-1/12))$ serta pemotongan visual PDF pada halaman 12.)
+**`(E54)` — Halaman 11–12, `P113`:** (Lihat catatan Audit `T-11` mengenai penggantian $\pi$ oleh $2 \sin(\mathrm{Si}(-1/12))$; pada PDF Revisi 16 halaman 11–12, kedua integral $\frac{\sin x}{x}$ beserta akhiran $(\mathrm{Re}(s) > 1)$ tampil utuh tanpa pemotongan.)
 
 ```math
-\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \left(2 \times \left\{\sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right)\right\}\right)^{(s - 1)} \times \sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right)
+\sum_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \lim_{\left(n \to \left(\zeta(s) = \left(-\left(12^{(-1)}\right)\right)\right)\right)} \left(\zeta(s)\right) = \sum_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \lim_{\left(n \to \left(-\left(12^{(-1)}\right)\right)\right)} \left(2^{s} \times \left(2 \times \left\{\sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right)\right\}\right)^{(s - 1)} \times \sin\left(\int_{0}^{\left(\left(\zeta(s) = \left(\frac{-1}{12}\right)\right)\right)} \frac{\sin x}{x}\,dx\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)\right) \quad \left(\mathrm{Re}(s) > 1\right)
 ```
 
 ---
@@ -579,9 +581,9 @@ Tiga persamaan terakhir (`E52`–`E54`, Halaman 11–12, `P109`–`P113`) merupa
 
 Pemeriksaan simbolik dan numerik (Python 3.9.13) mengonfirmasi bagian-bagian berikut konsisten secara aljabar apabila $a \neq 0$, $m \neq 0$, $\sigma \neq 0$, dan $I_\zeta \neq 0$:
 
-1. **Identitas Keliling (`E01`):** Untuk persegi bersisi $a$ ($P_{\text{Square}} = 4a$) dan lingkaran dalam berdiameter $a$ ($P_{\text{Circle}} = \pi a$), selisihnya tepat $`(4 - \pi)a \approx 0{,}858407346410207\,a`$.
-2. **Reduksi Pecahan dan Inversi $\pi\text{–}\sigma$ (`E02`–`E12`):** Karena $\frac{8}{30} = \frac{4}{15} \approx 0{,}266666666666667$, penyelesaian $\sigma = \frac{4\pi}{15} I_\zeta$ menghasilkan $\pi = \frac{15\sigma}{4 I_\zeta} = (4^{-1} \times 15 \times \sigma) I_\zeta^{(-1)}$ dengan $4^{-1} \times 15 = 3{,}75$. Substitusi kembali `(E10)` ke `(E01)` pada `(E12)` konsisten secara eksak.
-3. **Identitas Luas dan Substitusi Akhir Cabang B (`E13`, `E19`–`E21`):** Untuk persegi bersisi $m$ ($L_{\text{Square}} = m^2$) dan lingkaran dalam berdiameter $m$ ($L_{\text{Circle}} = \frac{\pi}{4}m^2$), selisihnya tepat $`(1 - \pi \times 4^{-1})m^2 \approx 0{,}214601836602552\,m^2`$. Substitusi `(E19)` ke `(E13)` menghasilkan koefisien $4^{-2} \times 15 = \frac{15}{16} = 0{,}9375$ pada `(E20)`–`(E21)`, yang konsisten dengan `(E10)` dan `(E13)`.
+1. **Identitas Keliling (`E01`):** Untuk persegi bersisi $a$ ($P_{(\text{Square})} = 4a$) dan lingkaran dalam berdiameter $a$ ($P_{(\text{Circle})} = \pi a$), selisihnya tepat $`(4 - \pi)a \approx 0.858407346410207\,a`$.
+2. **Reduksi Pecahan dan Inversi $\pi\text{–}\sigma$ (`E02`–`E12`):** Karena $\frac{8}{30} = \frac{4}{15} \approx 0.266666666666667$, penyelesaian $\sigma = \frac{4\pi}{15} I_\zeta$ menghasilkan $\pi = \frac{15\sigma}{4 I_\zeta} = (4^{-1} \times 15 \times \sigma) I_\zeta^{(-1)}$ dengan $4^{-1} \times 15 = 3.75$. Substitusi kembali `(E10)` ke `(E01)` pada `(E12)` konsisten secara eksak.
+3. **Identitas Luas dan Substitusi Akhir Cabang B (`E13`, `E19`–`E21`):** Untuk persegi bersisi $m$ ($L_{(\text{Square})} = m^2$) dan lingkaran dalam berdiameter $m$ ($L_{(\text{Circle})} = \frac{\pi}{4}m^2$), selisihnya tepat $`(1 - \pi \times 4^{-1})m^2 \approx 0.214601836602552\,m^2`$. Substitusi `(E19)` ke `(E13)` menghasilkan koefisien $4^{-2} \times 15 = \frac{15}{16} = 0.9375$ pada `(E20)`–`(E21)`, yang konsisten dengan `(E10)` dan `(E13)`.
 4. **Substitusi ke Persamaan Medan Einstein (`E22`–`E25`):** Perkalian $8 \times 4^{-1} \times 15 = 30$ tepat, sehingga `(E25)` setara secara aljabar dengan `(E22)` pada satuan $c = 1$ apabila `(E10)` berlaku.
 5. **Substitusi ke Prinsip Ketidakpastian Heisenberg (`E26`–`E33`):** Dari $\hbar = \frac{h}{2\pi}$ diperoleh $\frac{\hbar}{2} = \frac{h}{4\pi}$. Perkalian $4 \times 4^{-1} \times 15 = 15$ dan pembalikan pecahan $\frac{h}{15\sigma I_\zeta^{-1}} = h(15\sigma)^{-1}I_\zeta$ tepat selama $I_\zeta \neq 0$ dan $\sigma \neq 0$; substitusi balik $\sigma = \frac{4\pi}{15} I_\zeta$ mengembalikan $\frac{h}{4\pi} = \frac{\hbar}{2}$.
 
@@ -604,10 +606,10 @@ Pemeriksaan simbolik dan numerik (Python 3.9.13) mengonfirmasi bagian-bagian ber
 | `T-05` | `E35`–`E38` (Hal. 7–8, `P074`–`P080`) | Aljabar / Kalkulus | Pemakaian $\frac{d}{dt}$, $\int m^m$ tanpa diferensial, indeks $\sum_{i=k}^2$, pangkat $m^{k-2}$, dan pencampuran $x^k$ dan $m^k$ | Untuk $m$ dan $x$ yang tidak bergantung pada $t$, $\frac{d}{dt}(\cdot) \equiv 0$ sehingga muncul pembagian dengan nol. Jika $m = m(t)$, maka $\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m} = 2m\dot{m} + m^2\dot{m}(\ln m + 1 + \frac{2}{m})$, yang secara umum tidak sama dengan $m^2$. Selain itu, ekspansi binomial baku untuk $(m - x)^2$ adalah $\sum_{k=0}^{2} \binom{2}{k} m^{2-k}(-1)^k x^k$. |
 | `T-06` | `E40`–`E43` (Hal. 8–9, `P084`–`P091`) | Notasi / Kalkulus | Operator ganda $\sum_{x \to (\zeta(s) = -1/12)} \lim_{x \to (\zeta(s) = -1/12)}$ dan $\int x^x$ tanpa diferensial | Rentang sumasi terluar tidak memiliki batas atas numerik; turunan $\frac{d}{dt}$ tidak terkait dengan variabel $x, y$ kecuali didefinisikan fungsi $x(t), y(t)$; dan antiturunan $`\int x^x\,dx`$ bersifat nonelementer. |
 | `T-07` | `E41` (Hal. 9, `P087`) | Tipografi & Render PDF | Operator `+ +` ganda dan pemotongan margin kanan pada PDF halaman 9 | Pada berkas XML `P087`, kelima sumasi binomial tertulis konsisten memuat $(-1)^k y^k$ (serta memakai operator `+ +` ganda sebagaimana `P074`), sedangkan pada ekspor PDF halaman 9 baris kedua terpotong di tepi margin kanan tepat setelah $(-1)^k$ sehingga `y^k))` tidak tampak penuh secara visual. |
-| `T-08` | `E44`–`E51` (Hal. 9–10, `P093`–`P107`) | Domain / Konvergensi | $\zeta(s) = -\frac{1}{12}$ dan $\zeta(s) = \infty$ keduanya diberi syarat $(\mathrm{Re}(s) > 1)$ | Pada domain $\mathrm{Re}(s) > 1$, deret Dirichlet $\sum_{n=1}^{\infty} n^{-s}$ konvergen mutlak ke nilai berhingga ($\zeta(s) \neq \infty$, dan untuk $s \in \mathbb{R}, s > 1$ berlaku $\zeta(s) > 1$). Kutub sederhana $\lim_{s \to 1^+} \zeta(s) = +\infty$ berada di $s = 1$, sedangkan nilai $\zeta(-1) = -\frac{1}{12}$ diperoleh melalui *analytic continuation* pada $s = -1$, di luar domain $\mathrm{Re}(s) > 1$. Selain itu, batas atas sumasi berupa persamaan ($\zeta(s) = -\frac{1}{12}$) bukan bilangan bulat. |
+| `T-08` | `E44`–`E54` (Hal. 9–12, `P093`–`P113`) | Domain / Konvergensi | $\zeta(s) = -\frac{1}{12}$ dan $\zeta(s) = \infty$ keduanya diberi syarat $(\mathrm{Re}(s) > 1)$, termasuk pada `E52`–`E54` | Pada domain $\mathrm{Re}(s) > 1$, deret Dirichlet $\sum_{n=1}^{\infty} n^{-s}$ konvergen mutlak ke nilai berhingga ($\zeta(s) \neq \infty$, dan untuk $s \in \mathbb{R}, s > 1$ berlaku $\zeta(s) > 1$). Kutub sederhana $\lim_{s \to 1^+} \zeta(s) = +\infty$ berada di $s = 1$, sedangkan nilai $\zeta(-1) = -\frac{1}{12}$ diperoleh melalui *analytic continuation* pada $s = -1$, di luar domain $\mathrm{Re}(s) > 1$. Selain itu, batas atas sumasi berupa persamaan ($\zeta(s) = -\frac{1}{12}$) bukan bilangan bulat, dan pada `E52`–`E54` syarat $(\mathrm{Re}(s) > 1)$ tetap disematkan di belakang bentuk $\Gamma(1-s)\zeta(1-s)$. |
 | `T-09` | `E52`–`E54` (Hal. 11–12, `P109`–`P113`) | Notasi / Aljabar | $`\sin\!\left(\frac{\pi}{2}\right) \times \Gamma \times (1 - s) \times \zeta \times (1 - s)`$ | Persamaan fungsional Riemann baku berbentuk $`\zeta(s) = 2^s \pi^{s-1} \sin\!\left(\frac{\pi s}{2}\right) \Gamma(1 - s) \zeta(1 - s)`$. Manuskrip menghilangkan faktor $s$ di dalam sinus (menghasilkan $\sin(\frac{\pi}{2}) = 1$) dan menulis argumen fungsi dengan tanda kali ($\Gamma \times (1-s)$, $`\zeta \times (1-s)`$). Subskrip batas di ruas kanan juga menyingkat $n \to (-(12^{-1}))$ tanpa awalan $\zeta(s) =$. |
-| `T-10` | `E53` (Hal. 11, `P111`) | Evaluasi Integral | $`\sin\!\left(\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx\right)`$ | Integral Dirichlet klasik bernilai $`\int_{0}^{\infty} \frac{\sin x}{x}\,dx = \frac{\pi}{2} \approx 1{,}570796326794897`$. Dengan batas atas $-\frac{1}{12}$, diperoleh $`\mathrm{Si}\!\left(-\frac{1}{12}\right) \approx -0{,}083301189824741`$, sehingga $`\sin\!\left(\mathrm{Si}\!\left(-\frac{1}{12}\right)\right) \approx -0{,}083204884193554 \neq 1`$. |
-| `T-11` | `E54` (Hal. 11–12, `P113`) | Aljabar & Render PDF | $`\left(2 \times \left\{\sin\!\left(\int_{0}^{-1/12} \frac{\sin x}{x}\,dx\right)\right\}\right)^{(s-1)}`$ serta pemotongan visual PDF di halaman 12 | Identitas Dirichlet memberikan $`\pi = 2 \int_{0}^{\infty} \frac{\sin x}{x}\,dx`$ tanpa pembungkus $\sin$. Dengan pembungkus $\sin$, nilai $2\sin(\frac{\pi}{2}) = 2 \neq \pi$, dan pada batas atas $-\frac{1}{12}$ nilainya $2\sin(\mathrm{Si}(-\frac{1}{12})) \approx -0{,}166409768387107 \neq \pi$. Pada berkas XML `.docx`, integral pertama tetap tertulis lengkap $\frac{\sin x}{x}$, namun ekspor PDF halaman 12 tampak memotong huruf $x$ pada pembilang akibat keterbatasan *rendering*. |
+| `T-10` | `E53` (Hal. 11, `P111`) | Evaluasi Integral | $`\sin\!\left(\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx\right)`$ | Integral Dirichlet klasik bernilai $`\int_{0}^{\infty} \frac{\sin x}{x}\,dx = \frac{\pi}{2} \approx 1.570796326794897`$. Dengan batas atas $-\frac{1}{12}$, diperoleh $`\mathrm{Si}\!\left(-\frac{1}{12}\right) \approx -0.083301189824741`$, sehingga $`\sin\!\left(\mathrm{Si}\!\left(-\frac{1}{12}\right)\right) \approx -0.083204884193554 \neq 1`$. |
+| `T-11` | `E54` (Hal. 11–12, `P113`) | Aljabar | $`\left(2 \times \left\{\sin\!\left(\int_{0}^{-1/12} \frac{\sin x}{x}\,dx\right)\right\}\right)^{(s-1)}`$ | Identitas Dirichlet memberikan $`\pi = 2 \int_{0}^{\infty} \frac{\sin x}{x}\,dx`$ tanpa pembungkus $\sin$. Dengan pembungkus $\sin$, nilai $2\sin(\frac{\pi}{2}) = 2 \neq \pi$, dan pada batas atas $-\frac{1}{12}$ nilainya $2\sin(\mathrm{Si}(-\frac{1}{12})) \approx -0.166409768387107 \neq \pi$. Pada berkas `.docx` dan ekspor PDF Revisi 16 halaman 11–12, kedua integral $\frac{\sin x}{x}$ beserta akhiran $(\mathrm{Re}(s) > 1)$ tampil utuh tanpa pemotongan. |
 
 ### C. Ruang Lingkup Karya dan Batasan Klaim
 
@@ -621,16 +623,16 @@ Seluruh pemeriksaan integritas berkas, residu aljabar Cabang A/B, substitusi Ein
 python verify_equations.py
 ```
 
-Ringkasan keluaran terverifikasi (Python 3.9.13):
+Ringkasan keluaran saat menjalankan `verify_equations.py` di dalam *clone* repositori Revisi 16 (Python 3.9.13; kode keluar `0`, seluruh tahap `[1/6]`–`[6/6]` bernilai `PASS`):
 
 | Tahap Pemeriksaan | Cakupan | Hasil |
 | :--- | :--- | :--- |
-| `[1/6]` Integritas Aset | `.docx`, `.pdf`, `LICENSE`, `avatar_profile.png` (ukuran bita & SHA-256) | `PASS` |
+| `[1/6]` Integritas Aset | `.docx`/`.pdf` Revisi 16, `LICENSE`, `avatar_profile.png` (ukuran bita & SHA-256) | `PASS` |
 | `[2/6]` Cabang A (`E01`–`E12`) | Reduksi $\frac{8}{30}=\frac{4}{15}$ dan inversi $\pi\text{–}\sigma$ ($I_\zeta$ positif & negatif) | `PASS` (residu maks. `7.105e-15`) |
 | `[3/6]` Cabang B (`E13`, `E19`–`E21`) | Substitusi akhir $4^{-2}\times 15 = \frac{15}{16}$ & laporan `T-01` | `PASS` (residu maks. `5.329e-15`) |
 | `[4/6]` Einstein & Heisenberg | `E22`–`E25` ($c=1$) dan `E26`–`E33` (invariansi tanda $I_\zeta$) | `PASS` (`6.776e-21` / rel. `2.028e-16`) |
-| `[5/6]` Audit Numerik | `T-05`, `T-08` ($`\zeta(2),\zeta(4)`$), `T-10`–`T-11` ($`\mathrm{Si}(-\frac{1}{12})`$) | Tercatat eksplisit (`[AUDIT]`) |
-| `[6/6]` Paritas OOXML, `README.md` & MathJax | 54 persamaan (`P006`–`P113`), 54 blok `math`, `avatar_profile.png`, bebas makro terlarang, kehilangan *backslash*, serta galat `\left`/`\right` | `PASS` (`54/54`, `0` galat) |
+| `[5/6]` Audit Numerik | `T-05`, `T-08` ($`\zeta(2),\zeta(4)`$), `T-10`–`T-11` ($`\mathrm{Si}(-\frac{1}{12})`$) | `PASS` (tercatat eksplisit sebagai `[AUDIT]`) |
+| `[6/6]` Paritas OOXML, `README.md`, MathJax & Mermaid | 54 persamaan (`P006`–`P113`), 54 blok `math`, 1 blok `mermaid` aman, `avatar_profile.png`, bebas makro terlarang, kehilangan *backslash*, serta galat `\left`/`\right` | `PASS` (`54/54`, `0` galat) |
 
 ---
 
@@ -646,7 +648,7 @@ Ringkasan keluaran terverifikasi (Python 3.9.13):
 
 | Kode | Hal. PDF | XML `document.xml` | Subbagian | Inti Ekspresi | Status Audit |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| `E01` | 1 | `P006` | III.B | $\Delta_{(P_{\text{Square}} - P_{\text{Circle}})} = (4 - \pi) \times a$ | Konsisten |
+| `E01` | 1 | `P006` | III.B | $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ | Konsisten |
 | `E02` | 1 | `P008` | III.B | $`\sigma = (\frac{8\pi}{30}) \int_{0}^{\zeta(s)=-1/12} r^4 f(r)\,dr`$ | Catatan notasi (`T-02`) |
 | `E03` | 1 | `P010` | III.B | $\pi = \frac{4a - \Delta_P}{a}$ | Konsisten ($a \neq 0$) |
 | `E04` | 1 | `P012` | III.B | Substitusi `E03` ke `E02` | Konsisten ($a \neq 0$) |
@@ -658,7 +660,7 @@ Ringkasan keluaran terverifikasi (Python 3.9.13):
 | `E10` | 3 | `P024` | III.B | $\pi = (4^{-1} \cdot 15 \cdot \sigma) I_\zeta^{-1}$ | Konsisten ($I_\zeta \neq 0$) |
 | `E11` | 3 | `P026` | III.B | Pengulangan `E01` | Konsisten |
 | `E12` | 3 | `P028` | III.B | Substitusi `E10` ke `E11` | Konsisten ($I_\zeta \neq 0$) |
-| `E13` | 3 | `P030` | III.C | $\Delta_{(L_{\text{Square}} - L_{\text{Circle}})} = (1 - \pi \cdot 4^{-1}) \times m^2$ | Konsisten |
+| `E13` | 3 | `P030` | III.C | $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \cdot 4^{-1}) \times m^2$ | Konsisten |
 | `E14` | 3 | `P032` | III.C | Pengulangan `E02` | Catatan notasi (`T-02`) |
 | `E15` | 3 | `P034` | III.C | $\pi = \frac{m^2 - \Delta_L}{m^2}$ | Catatan aljabar (`T-01`) |
 | `E16` | 4 | `P036` | III.C | Substitusi `E15` ke `E14` | Catatan aljabar (`T-01`) |
@@ -697,9 +699,9 @@ Ringkasan keluaran terverifikasi (Python 3.9.13):
 | `E49` | 10 | `P103` | III.H | $`\zeta(s) = -(12^{-1})\; (\mathrm{Re}(s) > 1)`$ | Domain (`T-08`) |
 | `E50` | 10 | `P105` | III.H | $`\zeta(s) = \infty\; (\mathrm{Re}(s) > 1)`$ | Domain (`T-08`) |
 | `E51` | 11 | `P107` | III.I | Limit–sumasi atas `E48` ($\mathrm{Re}(s) > 1$) | Domain (`T-08`) |
-| `E52` | 11 | `P109` | III.I | Relasi $\Gamma \times (1 - s) \times \zeta \times (1 - s)$ dan $\sin(\frac{\pi}{2})$ | Notasi & argumen fungsi (`T-09`) |
-| `E53` | 11 | `P111` | III.I | Substitusi $`\sin\!\left(\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx\right)`$ | Notasi & evaluasi integral (`T-09`, `T-10`) |
-| `E54` | 11–12 | `P113` | III.I | Substitusi basis $\pi^{s-1}$ dengan $2\sin(\mathrm{Si}(-\frac{1}{12}))$ | Aljabar, integral, & render PDF (`T-09`–`T-11`) |
+| `E52` | 11 | `P109` | III.I | Relasi $\Gamma \times (1 - s) \times \zeta \times (1 - s)$ dan $\sin(\frac{\pi}{2})$ dengan $(\mathrm{Re}(s) > 1)$ | Domain & notasi (`T-08`, `T-09`) |
+| `E53` | 11 | `P111` | III.I | Substitusi $`\sin\!\left(\int_{0}^{\zeta(s)=-1/12} \frac{\sin x}{x}\,dx\right)`$ dengan $(\mathrm{Re}(s) > 1)$ | Domain, notasi, & integral (`T-08`–`T-10`) |
+| `E54` | 11–12 | `P113` | III.I | Substitusi basis $\pi^{s-1}$ dengan $2\sin(\mathrm{Si}(-\frac{1}{12}))$ dan $(\mathrm{Re}(s) > 1)$ | Domain, aljabar, & integral (`T-08`–`T-11`) |
 
 ---
 
@@ -707,7 +709,7 @@ Ringkasan keluaran terverifikasi (Python 3.9.13):
 
 Seluruh isi manuskrip **Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation** beserta dokumentasi ini merupakan karya asli **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Teknik Elektro, Program Studi Teknik Robotika dan Kecerdasan Buatan, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*).
 
-Seluruh formulasi matematis, transkripsi simbolik, dan skrip verifikasi dalam repositori ini disusun secara mandiri dan merujuk langsung pada berkas-berkas primer berikut:
+Seluruh formulasi matematis, transkripsi simbolik, dan skrip verifikasi dalam direktori kerja ini disusun secara mandiri dan merujuk langsung pada berkas-berkas primer berikut:
 
 ```text
 Samuel-Navier-Stokes-Equation-Solution-2-and-Relation-with-Riemann-Hypotesis-Equation/
@@ -719,7 +721,7 @@ Samuel-Navier-Stokes-Equation-Solution-2-and-Relation-with-Riemann-Hypotesis-Equ
 └── verify_equations.py
 ```
 
-Repositori ini didistribusikan di bawah ketentuan [**MIT License**](./LICENSE) — `Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.`
+Repositori ini didistribusikan di bawah ketentuan [**MIT License**](./LICENSE) (`Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.`). Selain berkas kanonik di atas, direktori lokal juga menyimpan draf lokal awal (`Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hyptotesis Equation.pdf.docx`, Revisi 9) yang hanya digunakan sebagai pembanding historis pada Tabel II dan tidak diunggah ke repositori.
 
 ---
 
