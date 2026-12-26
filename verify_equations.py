@@ -12,7 +12,8 @@ Closing Attribution: Founder & C.E.O : BeruangLaut.ID
 License: MIT License (Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.)
 
 Verifies:
-  1. File integrity (exact byte sizes and SHA-256 digests) of the primary assets.
+  1. File integrity (exact byte sizes and SHA-256 digests) of the primary assets
+     (accepting both LF and CRLF checkouts for text asset LICENSE).
   2. Algebraic consistency of Branch A (E01-E12), Branch B (E13, E19-E21),
      Einstein Field Equations (E22-E25, c = 1), and Heisenberg Uncertainty
      Principle (E26-E33), including negative and positive I_zeta sign cases.
@@ -48,22 +49,39 @@ README_NAME = "README.md"
 AVATAR_NAME = "avatar_profile.png"
 
 EXPECTED_FILES = {
-    DOCX_NAME: (
-        28033,
-        "70CD018E2D7C2F5318CCB4B1AB4F123F0432908456D307FD5918D8D1EE815629",
-    ),
-    PDF_NAME: (
-        303623,
-        "ACF060B256FD0696D2AED1CE343B66B04801ED1F25EDAC54A2FE7EEFAF8132F3",
-    ),
-    LICENSE_NAME: (
-        1111,
-        "D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382",
-    ),
-    AVATAR_NAME: (
-        155730,
-        "474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA",
-    ),
+    DOCX_NAME: [
+        (
+            "binary",
+            28033,
+            "70CD018E2D7C2F5318CCB4B1AB4F123F0432908456D307FD5918D8D1EE815629",
+        ),
+    ],
+    PDF_NAME: [
+        (
+            "binary",
+            303623,
+            "ACF060B256FD0696D2AED1CE343B66B04801ED1F25EDAC54A2FE7EEFAF8132F3",
+        ),
+    ],
+    LICENSE_NAME: [
+        (
+            "LF",
+            1090,
+            "A20661B3F60D65EB52B9F6AD7D07F4341B9C64FD24EB26C0642B457CE3DDBEE8",
+        ),
+        (
+            "CRLF",
+            1111,
+            "D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382",
+        ),
+    ],
+    AVATAR_NAME: [
+        (
+            "binary",
+            155730,
+            "474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA",
+        ),
+    ],
 }
 
 TOL = 1e-12
@@ -93,7 +111,7 @@ def sine_integral_taylor(z, terms=20):
 def check_assets():
     print("[1/6] Repository Asset Integrity (Byte Size & SHA-256)")
     ok = True
-    for name, (exp_size, exp_hash) in EXPECTED_FILES.items():
+    for name, expected_variants in EXPECTED_FILES.items():
         path = os.path.join(BASE_DIR, name)
         if not os.path.isfile(path):
             print(f"  [FAIL] Missing file: {name}")
@@ -101,11 +119,25 @@ def check_assets():
             continue
         actual_size = os.path.getsize(path)
         actual_hash = sha256_file(path)
-        matched = (actual_size == exp_size) and (actual_hash == exp_hash)
-        status = "PASS" if matched else "FAIL"
-        print(f"  [{status}] {name} | {actual_size:,} bytes | {actual_hash[:16]}...")
-        if not matched:
-            print(f"         Expected: {exp_size:,} bytes | {exp_hash}")
+        matched_variant = next(
+            (
+                (label, exp_size, exp_hash)
+                for label, exp_size, exp_hash in expected_variants
+                if actual_size == exp_size and actual_hash == exp_hash
+            ),
+            None,
+        )
+        status = "PASS" if matched_variant is not None else "FAIL"
+        variant_note = (
+            f" [{matched_variant[0]}]"
+            if matched_variant is not None and matched_variant[0] != "binary"
+            else ""
+        )
+        print(f"  [{status}] {name}{variant_note} | {actual_size:,} bytes | {actual_hash[:16]}...")
+        if matched_variant is None:
+            for label, exp_size, exp_hash in expected_variants:
+                prefix = f"Expected ({label})" if label != "binary" else "Expected"
+                print(f"         {prefix}: {exp_size:,} bytes | {exp_hash}")
             ok = False
     return ok
 

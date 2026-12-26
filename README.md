@@ -90,7 +90,7 @@ Rangkaian formulasi dalam manuskrip mencakup delapan bagian berurutan: (1) ident
 
 ## Abstract
 
-The manuscript **"Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation"** is an original mathematical work by sole author **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Department of Electrical Engineering, Robotics and Artificial Intelligence Engineering Study Program, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Spanning 12 PDF pages (OOXML Revision 16, 25 December 2026), the primary document presents 54 sequential display equations (`E01`–`E54`) framed by title, institutional affiliation, and closing attribution blocks.
+The manuscript **"Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation"** is an original mathematical work by the sole author **Samuel Hasiholan Omega, S. Tr. T.** (*Samuel Hasiholan Omega Purba, S. Tr. T.*, Department of Electrical Engineering, Robotics and Artificial Intelligence Engineering Study Program, Politeknik Negeri Batam; *Founder & C.E.O : BeruangLaut.ID*). Spanning 12 PDF pages (OOXML Revision 16, 25 December 2026), the primary document presents 54 sequential display equations (`E01`–`E54`) framed by title, institutional affiliation, and closing attribution blocks.
 
 The symbolic formulation develops across eight consecutive sections: (1) the square–circle perimeter difference $\Delta_{(P_{(\text{Square})} - P_{(\text{Circle})})} = (4 - \pi) \times a$ coupled with the $\pi\text{–}\sigma$ relation via $`\int_{0}^{\zeta(s) = -1/12} r^4 f(r)\,dr`$; (2) the area difference $\Delta_{(L_{(\text{Square})} - L_{(\text{Circle})})} = (1 - \pi \times 4^{-1}) \times m^2$ and the compact integral notation $I_\zeta$; (3) substitution of $\pi$ into the Einstein field equations $G_{\mu\nu} = 8\pi G T_{\mu\nu}$; (4) substitution of $\pi$ into Heisenberg's uncertainty principle $\Delta x \times \Delta p \ge \frac{\hbar}{2}$; (5) reformulation of $m^2$ through binomial sums and temporal-derivative terms; (6) limit–summation representations of $(x - y)^n$ and $x^n$ as $x \to (\zeta(s) = -1/12)$; (7) evaluation of $\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}$ ($\mathrm{Re}(s) > 1$) under the symbolic bound $\zeta(s) = -\frac{1}{12}$; and (8) relations incorporating $\Gamma(1-s)\zeta(1-s)$ and $`\int_{0}^{\zeta(s) = -1/12} \frac{\sin x}{x}\,dx`$ under the stated $\mathrm{Re}(s) > 1$ condition. Every equation is transcribed verbatim from the `.docx` OMML structure and verified page by page against the rendered `.pdf`, alongside an explicit audit of algebraic consistency, typographical artifacts, notational conventions, and domain validity. The independent audit identifies 11 algebraic, typographical, notational, and domain-validity findings (`T-01`–`T-11`), clarifying that the manuscript constitutes a symbolic–heuristic exploration rather than a formal proof of the 3D Navier–Stokes equations or the Riemann Hypothesis.
 
@@ -116,10 +116,10 @@ Repositori GitHub pada cabang utama `main` memuat enam berkas kanonik: manuskrip
 | `Samuel – Navier Stokes Equation Solution 2 and Relation with Riemann Hypotesis Equation.docx` | 28.033 | `70CD018E2D7C2F5318CCB4B1AB4F123F0432908456D307FD5918D8D1EE815629` | Manuskrip OOXML primer (Revisi 16, diubah 13:29:00 WIB dan tersimpan di disk 13:30:01 WIB, 25 Desember 2026), sumber otoritatif OMML | Manuskrip OOXML primer (Revisi 16); terverifikasi (`PASS`) |
 | `LICENSE` | 1.111 (CRLF) / 1.090 (LF) | `D74AB4BE6ADAB351012D2F3EAD821954B8C0411412CB2B8D3340F4ABED341382` (CRLF) / `A20661B3F60D65EB52B9F6AD7D07F4341B9C64FD24EB26C0642B457CE3DDBEE8` (LF) | Lisensi MIT (*Copyright (c) 2026 Samuel Hasiholan Omega, S. Tr. T.*) | Aktif pada repositori (`PASS`) |
 | `avatar_profile.png` | 155.730 | `474176517975A1665CFB25DFBB38BF21F27A9C23F65496538B8068D7515051CA` | Foto profil resmi penulis (Politeknik Negeri Batam) untuk tajuk `README.md` | Terverifikasi (`PASS`) |
-| `verify_equations.py` | 19.817 (LF) / 20.308 (CRLF) | `F4DB438FBBA8822EE1F161CFBFF556060A2F471CA2B4A7CDDC98B6AF58B3C38B` (LF) / `D6FD0BE70C47E04C724150663083439DC96CF7FD473654B8381682676E5FA13B` (CRLF) | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum* Revisi 16, residu aljabar, keamanan MathJax GFM, keamanan diagram Mermaid, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
+| `verify_equations.py` | 20.787 (LF) / 21.310 (CRLF) | `B73BECE5D5A6E0A72E3A6677741FC870131040B155EFC4E607A5154625520714` (LF) / `CD2D288F14E3615DB9500B335DFCA56FABA6CED59DBFCCC9F9D776A96FDC76F5` (CRLF) | Skrip Python 3 standar (tanpa dependensi eksternal) untuk verifikasi *checksum* Revisi 16, residu aljabar, keamanan MathJax GFM, keamanan diagram Mermaid, dan paritas OOXML/`README.md` | Terverifikasi (`PASS`) |
 | `README.md` | — | — | Dokumentasi utama, transkripsi kanonik `E01`–`E54`, dan laporan audit matematis (diselaraskan ke Revisi 16) | Terverifikasi (Revisi 16) |
 
-> **Catatan Akhir Baris (*Line Ending*):** Pada repositori GitHub, `verify_equations.py` tersimpan berformat LF (19.817 bita, SHA-256 `F4DB438F...`; padanan CRLF berukuran 20.308 bita dengan SHA-256 `D6FD0BE7...`), dan `LICENSE` tercatat 1.111 bita (CRLF) / 1.090 bita (LF). Nilai *checksum* diri `README.md` tidak ditanamkan di dalam berkas ini sendiri.
+> **Catatan Akhir Baris (*Line Ending*):** Pada repositori GitHub, `verify_equations.py` tersimpan berformat LF (20.787 bita, SHA-256 `B73BECE5...`; padanan CRLF berukuran 21.310 bita dengan SHA-256 `CD2D288F...`), dan `LICENSE` tercatat 1.111 bita (CRLF) / 1.090 bita (LF). Nilai *checksum* diri `README.md` tidak ditanamkan di dalam berkas ini sendiri.
 
 ### B. Perbandingan Draf Lokal Awal terhadap Manuskrip Mutakhir
 
@@ -343,7 +343,7 @@ Bagian kedua (Halaman 3–5, `P030`–`P046`) memodelkan selisih luas persegi be
 
 ### D. Keterkaitan dengan Persamaan Medan Einstein (`E22`–`E25`)
 
-Pada Halaman 5 (`P048`–`P054`), manuskrip mensubstitusikan ekspresi $\pi$ dari `(E10)` ke dalam persamaan medan Einstein (dalam konvensi $c = 1$ tanpa konstanta kosmologis $\Lambda$).
+Pada Halaman 5 (`P048`–`P054`), manuskrip menyubstitusikan ekspresi $\pi$ dari `(E10)` ke dalam persamaan medan Einstein (dalam konvensi $c = 1$ tanpa konstanta kosmologis $\Lambda$).
 
 **`(E22)` — Halaman 5, `P048`:**
 
@@ -373,7 +373,7 @@ G_{\mu\nu} = \left(\left(\left(30 \times \sigma\right) \times \left(\int_{0}^{\l
 
 ### E. Keterkaitan dengan Prinsip Ketidakpastian Heisenberg (`E26`–`E33`)
 
-Pada Halaman 5–6 (`P056`–`P070`), manuskrip menyatakan ulang $\hbar = \frac{h}{2\pi}$ di dalam prinsip ketidakpastian Heisenberg, kemudian mensubstitusikan `(E10)` dan simbol $I_\zeta$.
+Pada Halaman 5–6 (`P056`–`P070`), manuskrip menyatakan ulang $\hbar = \frac{h}{2\pi}$ di dalam prinsip ketidakpastian Heisenberg, kemudian menyubstitusikan `(E10)` dan simbol $I_\zeta$.
 
 **`(E26)` — Halaman 5, `P056`:**
 
